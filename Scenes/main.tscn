@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bp3njkbocqjt"]
 
 [ext_resource type="PackedScene" uid="uid://bdxqe6g1wcqvi" path="res://Scenes/camera.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://co6nrb4ua7jr6" path="res://Scenes/Player/player.tscn" id="2_bo1nx"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rlixt"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -30,6 +31,7 @@ transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545
 shadow_enabled = true
 
 [node name="Floor" type="CSGBox3D" parent="." unique_id=216330132]
+use_collision = true
 size = Vector3(20, 1, 20)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=322402000]
@@ -40,4 +42,6 @@ mesh = SubResource("BoxMesh_q6t8r")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.5, -2)
 mesh = SubResource("BoxMesh_q6t8r")
 
-[node name="Camera3D" parent="." unique_id=1609856021 instance=ExtResource("1_jjgbg")]
+[node name="Player" parent="." unique_id=1321204089 instance=ExtResource("2_bo1nx")]
+
+[node name="Camera3D" parent="Player" unique_id=1609856021 instance=ExtResource("1_jjgbg")]

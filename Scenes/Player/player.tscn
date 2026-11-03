@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://co6nrb4ua7jr6"]
+
+[ext_resource type="Script" uid="uid://dvf25elj2u3aj" path="res://Scripts/Player/player.gd" id="1_uvnfx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tugb3"]
+albedo_color = Color(0, 0.70980394, 0.5019608, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4gjug"]
+material = SubResource("StandardMaterial3D_tugb3")
+size = Vector3(1, 2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4gjug"]
+size = Vector3(1, 2, 1)
+
+[node name="Player" type="CharacterBody3D" unique_id=1321204089]
+script = ExtResource("1_uvnfx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=402979323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("BoxMesh_4gjug")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1039886598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_4gjug")
