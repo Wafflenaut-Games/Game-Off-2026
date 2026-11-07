@@ -3,6 +3,7 @@ extends Node3D
 
 @onready var pivot: Node3D = $Pivot
 @onready var cam: Camera3D = $Pivot/Camera3D
+@onready var yaw: Node3D = $Yaw
 
 @onready var sens = 1
 
@@ -12,7 +13,8 @@ var view = 1
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		rotate_y(-deg_to_rad(event.relative.x * sens))
-		rotation.x = clamp(rotation.x, deg_to_rad(-90), deg_to_rad(90))
+		rotate_x(-deg_to_rad(event.relative.y * sens))
+		yaw.rotation.x = clamp(rotation.x, deg_to_rad(-90), deg_to_rad(90))
 	
 	if event is InputEventMouseButton and event.is_pressed():
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:

@@ -1,24 +1,55 @@
-[gd_scene format=3 uid="uid://co6nrb4ua7jr6"]
+[gd_scene format=3 uid="uid://cnnhv4q44oebi"]
 
-[ext_resource type="Script" uid="uid://dvf25elj2u3aj" path="res://Scripts/Player/player.gd" id="1_uvnfx"]
+[ext_resource type="Script" uid="uid://ycb8a5ngqe5v" path="res://Scripts/Player/player.gd" id="1_uvnfx"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tugb3"]
-albedo_color = Color(0, 0.70980394, 0.5019608, 1)
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7pt4t"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_4gjug"]
-material = SubResource("StandardMaterial3D_tugb3")
-size = Vector3(1, 2, 1)
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7qdam"]
+height = 1.4
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_4gjug"]
-size = Vector3(1, 2, 1)
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qbkls"]
 
-[node name="Player" type="CharacterBody3D" unique_id=1321204089]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5ixxa"]
+radius = 0.90000004
+height = 2.2
+
+[node name="Player2" type="CharacterBody3D" unique_id=1889466807 groups=["player"]]
+collision_priority = 20.0
+floor_max_angle = 0.87266463
 script = ExtResource("1_uvnfx")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=402979323]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-mesh = SubResource("BoxMesh_4gjug")
+[node name="stand_col" type="CollisionShape3D" parent="." unique_id=1500795523]
+shape = SubResource("CapsuleShape3D_7pt4t")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1039886598]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("BoxShape3D_4gjug")
+[node name="crouch_col" type="CollisionShape3D" parent="." unique_id=686799329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+shape = SubResource("CapsuleShape3D_7qdam")
+disabled = true
+
+[node name="crouchcast" type="RayCast3D" parent="." unique_id=500898344]
+target_position = Vector3(0, 1.1, 0)
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1302721550]
+mesh = SubResource("CapsuleMesh_qbkls")
+
+[node name="neck" type="Node3D" parent="." unique_id=864186843]
+
+[node name="camyaw" type="Node3D" parent="neck" unique_id=799005382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.79999995, 0)
+
+[node name="campitch" type="Node3D" parent="neck/camyaw" unique_id=2071005214]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="neck/camyaw/campitch" unique_id=1862550768]
+spring_length = 5.0
+margin = 0.5
+
+[node name="Camera3D" type="Camera3D" parent="neck/camyaw/campitch/SpringArm3D" unique_id=1771254924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+
+[node name="interaction_zone" type="Area3D" parent="." unique_id=456142723]
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="interaction_zone" unique_id=907982668]
+shape = SubResource("CapsuleShape3D_5ixxa")
