@@ -5,7 +5,7 @@ extends CharacterBody3D
 @onready var spring: SpringArm3D = $neck/camyaw/campitch/SpringArm3D
 @onready var camera: Camera3D = $neck/camyaw/campitch/SpringArm3D/Camera3D
 
-@export var mouse_sens = 1
+@export var mouse_sens = 0.6
 
 @export var walk_speed = 5.0
 

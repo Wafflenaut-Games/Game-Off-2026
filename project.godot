@@ -15,10 +15,14 @@ run/main_scene="uid://bp3njkbocqjt"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Dialogue="*uid://c0d80y8f0jnef"
+
 [display]
 
-window/size/viewport_width=288
-window/size/viewport_height=162
+window/size/viewport_width=576
+window/size/viewport_height=324
 window/size/window_width_override=1152
 window/size/window_height_override=648
 window/stretch/mode="viewport"

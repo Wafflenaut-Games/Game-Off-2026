@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://c0d80y8f0jnef"]
+
+[ext_resource type="Script" uid="uid://c7wlrdf6sffg1" path="res://Scripts/Dialogue/dialogue.gd" id="1_y701c"]
+
+[node name="Dialogue" type="CanvasLayer" unique_id=948132412]
+process_mode = 3
+script = ExtResource("1_y701c")
+
+[node name="Textbox" type="TextureRect" parent="." unique_id=1455352825]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -132.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Name" type="Label" parent="." unique_id=1495155328]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -138.0
+offset_right = -16.0
+offset_bottom = -119.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 17
+text = "Example Name"
+autowrap_mode = 2
+
+[node name="Text" type="Label" parent="." unique_id=1166070068]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = -114.0
+offset_right = -64.0
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 17
+text = "This is some yeah default text so lwk u shouldnt be seeing this ur cooked buddy."
+autowrap_mode = 2
+
+[node name="typetimer" type="Timer" parent="." unique_id=500721596]
+wait_time = 0.02
+autostart = true
+
+[connection signal="timeout" from="typetimer" to="." method="_on_typetimer_timeout"]

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bp3njkbocqjt"]
 
 [ext_resource type="PackedScene" uid="uid://cnnhv4q44oebi" path="res://Scenes/Player/Player.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://bf3020hhchvxj" path="res://Scenes/Shaders/shader.tscn" id="2_bo1nx"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rlixt"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -28,3 +29,5 @@ size = Vector3(20, 1, 20)
 
 [node name="Player" parent="." unique_id=1889466807 instance=ExtResource("1_jjgbg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="shader" parent="." unique_id=420880872 instance=ExtResource("2_bo1nx")]
