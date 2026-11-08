@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://sk2md2aw7lrx"]
+
+[ext_resource type="Script" uid="uid://dcnockfonw6l1" path="res://Scripts/Dialogue/dialogue_trigger.gd" id="1_p61bs"]
+
+[node name="Dialogue trigger" type="Area3D" unique_id=479584998]
+script = ExtResource("1_p61bs")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
