@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bp3njkbocqjt"]
 
 [ext_resource type="PackedScene" uid="uid://cnnhv4q44oebi" path="res://Scenes/Player/Player.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://ccrj76nxsj6av" path="res://Scenes/Structures/house_1.tscn" id="1_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://bf3020hhchvxj" path="res://Scenes/Shaders/shader.tscn" id="2_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://sk2md2aw7lrx" path="res://Scenes/Dialogue/dialogue_trigger.tscn" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://xflc44cy41c5" path="res://Scenes/Structures/house_2.tscn" id="5_kry3j"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rlixt"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -30,66 +32,96 @@ size = Vector3(2, 3, 4)
 environment = SubResource("Environment_sblpm")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1257233120]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 0.4999999, 0.86602545, 0, -0.86602545, 0.4999999, 0, 15, 0)
 shadow_enabled = true
 
 [node name="Ground" type="Node3D" parent="." unique_id=19719789]
 
 [node name="Park grass" type="CSGBox3D" parent="Ground" unique_id=216330132]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.014504433, -0.0108885765, 0.0006942749)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.014504433, -0.5, 0.0006942749)
 use_collision = true
 size = Vector3(48, 1, 48)
 material = SubResource("StandardMaterial3D_8gbba")
 
 [node name="Block1" type="CSGBox3D" parent="Ground" unique_id=529099929]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.985497, -0.0108885765, 0.0006942749)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.985497, -0.5, 0.0006942749)
 use_collision = true
 size = Vector3(48, 1, 48)
 material = SubResource("StandardMaterial3D_8gbba")
 
 [node name="Block2" type="CSGBox3D" parent="Ground" unique_id=682893884]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.014503, -0.0108885765, 0.0006942749)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.014503, -0.5, 0.0006942749)
 use_collision = true
 size = Vector3(48, 1, 48)
 material = SubResource("StandardMaterial3D_8gbba")
 
 [node name="Block3" type="CSGBox3D" parent="Ground" unique_id=1461087361]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.014503479, -0.0108885765, 58.000694)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.014503479, -0.5, 58.000694)
 use_collision = true
 size = Vector3(48, 1, 48)
 material = SubResource("StandardMaterial3D_8gbba")
 
 [node name="Block4" type="CSGBox3D" parent="Ground" unique_id=122981781]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.014503479, -0.0108885765, -57.999306)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.014503479, -0.5, -57.999306)
+use_collision = true
+size = Vector3(48, 1, 48)
+material = SubResource("StandardMaterial3D_8gbba")
+
+[node name="Block5" type="CSGBox3D" parent="Ground" unique_id=1624257385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.014503, -0.5, -57.999306)
+use_collision = true
+size = Vector3(48, 1, 48)
+material = SubResource("StandardMaterial3D_8gbba")
+
+[node name="Block6" type="CSGBox3D" parent="Ground" unique_id=423645277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.985497, -0.5, -57.999306)
+use_collision = true
+size = Vector3(48, 1, 48)
+material = SubResource("StandardMaterial3D_8gbba")
+
+[node name="Block7" type="CSGBox3D" parent="Ground" unique_id=1275120428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.985497, -0.5, 58.000694)
+use_collision = true
+size = Vector3(48, 1, 48)
+material = SubResource("StandardMaterial3D_8gbba")
+
+[node name="Block8" type="CSGBox3D" parent="Ground" unique_id=278583346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.014503, -0.5, 58.000694)
 use_collision = true
 size = Vector3(48, 1, 48)
 material = SubResource("StandardMaterial3D_8gbba")
 
 [node name="Road1" type="CSGBox3D" parent="Ground" unique_id=1857908265]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, -0.8, 0)
 use_collision = true
-size = Vector3(10, 1, 128)
+size = Vector3(10, 1, 164)
 material = SubResource("StandardMaterial3D_jjvhh")
 
 [node name="Road2" type="CSGBox3D" parent="Ground" unique_id=1250390492]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -0.8, 0)
 use_collision = true
-size = Vector3(10, 1, 128)
+size = Vector3(10, 1, 164)
 material = SubResource("StandardMaterial3D_jjvhh")
 
 [node name="Road3" type="CSGBox3D" parent="Ground" unique_id=958569544]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -29)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.8, -29)
 use_collision = true
-size = Vector3(10, 1, 128)
+size = Vector3(10, 1, 164)
 material = SubResource("StandardMaterial3D_jjvhh")
 
 [node name="Road4" type="CSGBox3D" parent="Ground" unique_id=1889215369]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 29)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.8, 29)
 use_collision = true
-size = Vector3(10, 1, 128)
+size = Vector3(10, 1, 164)
 material = SubResource("StandardMaterial3D_jjvhh")
 
 [node name="Houses" type="Node3D" parent="." unique_id=1504759129]
+
+[node name="House1" parent="Houses" unique_id=289784160 instance=ExtResource("1_jjvhh")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -42, 5, -7)
+
+[node name="House2" parent="Houses" unique_id=1517698879 instance=ExtResource("1_jjvhh")]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, 1.509958e-07, 0, 1, -42, 5, 7)
 
 [node name="Park" type="Node3D" parent="." unique_id=524998926]
 
@@ -107,3 +139,6 @@ line = "sebboh-1"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Dialogue trigger" unique_id=1211451397]
 shape = SubResource("BoxShape3D_4gjug")
 debug_color = Color(0, 0.6, 0.69803923, 0.61960787)
+
+[node name="House2" parent="." unique_id=428652697 instance=ExtResource("5_kry3j")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -59, 0, 15)

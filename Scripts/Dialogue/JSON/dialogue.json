@@ -1,21 +1,18 @@
 {
 	"sebboh-1": [
-		[
-            "Sebboh"
-		],
-		[
-			"Nivlac, I just gotta say, I can't wait to play at the park--",
-		    "WHAT THE FUCK HAPPENED TO THE PARK?!?!?!?!?"
-		]
+		[ "Nivlac", [
+			"what the fuck what fucking dumbass destroyed my goddamn park"
+		]]
 	],
 	
-	"bodhmall-test": [
-		[
-            "Bodhmall"
-		],
-		[
-			"dont forget ur training",
-		    "anyways how do u like deez graphics pretty tuff amiright"
-		]
+	"test": [
+		[ "Nivlac", [
+			"yo my name is just fucking calvin backwards wtf",
+			"noo, the park gosh dammit"
+		]],
+		[ "Sebboh", [
+			"yo my name is just fucking hobbes backwards wtf",
+			"noo, the park gosh dammit"
+		]],
 	]
 }

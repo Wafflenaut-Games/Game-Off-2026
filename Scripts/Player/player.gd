@@ -7,7 +7,7 @@ extends CharacterBody3D
 
 @export var mouse_sens = 0.6
 
-@export var walk_speed = 5.0
+@export var walk_speed = 6.0
 
 var jump_velocity = 8
 

@@ -10,7 +10,9 @@ var in_dialogue = false
 
 var scene_text: Dictionary = {}
 var selected_text: Array = []
-var name_text: String = ""
+
+var speaker_index = 0
+var text_index = 0
 
 
 func _ready() -> void:
@@ -18,14 +20,10 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if in_dialogue:
-		textbox.visible = true
-		text.visible = true
-		name_label.visible = true
-	else:
-		textbox.visible = false
-		text.visible = false
-		name_label.visible = false
+	textbox.visible = in_dialogue
+	text.visible = in_dialogue
+	name_label.visible = in_dialogue
+
 
 func show_line():
 	if text.visible_ratio < 1:
@@ -38,17 +36,30 @@ func load_scene_text():
 		var test_json_conv = JSON.new()
 		test_json_conv.parse(file.get_as_text())
 		return test_json_conv.get_data()
+	
+	return {}
 
 
 func show_text():
-	text.text = selected_text.pop_front()
-	name_label.text = name_text
+	var speaker = selected_text[speaker_index]
+	
+	name_label.text = speaker[0]
+	text.text = speaker[1][text_index]
+
 
 func next_line():
-	if selected_text.size() > 0:
-		show_text()
-	else:
+	var speaker = selected_text[speaker_index]
+	
+	text_index += 1
+	
+	if text_index >= speaker[1].size():
+		speaker_index += 1
+		text_index = 0
+	
+	if speaker_index >= selected_text.size():
 		finish()
+	else:
+		show_text()
 
 
 func finish():
@@ -65,11 +76,15 @@ func play(line: String):
 	else:
 		in_dialogue = true
 		text.visible_characters = 0
-		name_text = str(scene_text[line][0][0])
-		selected_text = scene_text[line][1].duplicate()
+		
+		selected_text = scene_text[line].duplicate(true)
+		
+		speaker_index = 0
+		text_index = 0
+		
 		show_text()
 
 
 func _on_typetimer_timeout() -> void:
 	if text.visible_ratio < 1:
-			text.visible_characters += 1
+		text.visible_characters += 1

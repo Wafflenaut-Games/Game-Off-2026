@@ -15,6 +15,7 @@ height = 2.2
 
 [node name="Player2" type="CharacterBody3D" unique_id=1889466807 groups=["player"]]
 collision_priority = 20.0
+floor_block_on_wall = false
 floor_max_angle = 0.87266463
 script = ExtResource("1_uvnfx")
 

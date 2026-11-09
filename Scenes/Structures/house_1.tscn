@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ccrj76nxsj6av"]
+
+[ext_resource type="PackedScene" uid="uid://djfs10dko76k8" path="res://Models/house_1.tscn" id="1_tw1m5"]
+
+[node name="House1" type="Node3D" unique_id=289784160]
+
+[node name="house1" parent="." unique_id=937232678 instance=ExtResource("1_tw1m5")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
