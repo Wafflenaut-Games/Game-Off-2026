@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bf3020hhchvxj" path="res://Scenes/Shaders/shader.tscn" id="2_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://sk2md2aw7lrx" path="res://Scenes/Dialogue/dialogue_trigger.tscn" id="3_8gbba"]
 [ext_resource type="PackedScene" uid="uid://xflc44cy41c5" path="res://Scenes/Structures/house_2.tscn" id="5_kry3j"]
+[ext_resource type="PackedScene" uid="uid://cycuq5htvpvmq" path="res://Scenes/Props/time_machine.tscn" id="6_21xkr"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rlixt"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -142,3 +143,6 @@ debug_color = Color(0, 0.6, 0.69803923, 0.61960787)
 
 [node name="House2" parent="." unique_id=428652697 instance=ExtResource("5_kry3j")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -59, 0, 15)
+
+[node name="Time machine" parent="." unique_id=1232269224 instance=ExtResource("6_21xkr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 2)

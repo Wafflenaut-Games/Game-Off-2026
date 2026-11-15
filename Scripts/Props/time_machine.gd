@@ -1,0 +1,34 @@
+extends Node3D
+
+
+@onready var label: Label3D = $Label3D
+
+var touching = false
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if touching:
+		if label.modulate.a < 1:
+			label.modulate.a += 0.1
+		
+		if Input.is_action_just_pressed("interact"):
+			Global.time = "past"
+	else:
+		if label.modulate.a > 0:
+			label.modulate.a -= 0.12
+
+
+func _on_interaction_zone_body_entered(body: Node3D) -> void:
+	if body.is_in_group("player"):
+		touching = true
+
+
+func _on_interaction_zone_body_exited(body: Node3D) -> void:
+	if body.is_in_group("player"):
+		touching = false
