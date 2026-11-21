@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://dxbjn6k3k7dbj"]
+
+[ext_resource type="PackedScene" uid="uid://cot2moxrkni2b" path="res://Scenes/Props/park.tscn" id="1_q5mwd"]
+[ext_resource type="PackedScene" uid="uid://cnnhv4q44oebi" path="res://Scenes/Player/Player.tscn" id="2_ljibq"]
+[ext_resource type="PackedScene" uid="uid://bf3020hhchvxj" path="res://Scenes/Shaders/shader.tscn" id="3_dkhl5"]
+[ext_resource type="PackedScene" uid="uid://sk2md2aw7lrx" path="res://Scenes/Dialogue/dialogue_trigger.tscn" id="4_o18ee"]
+[ext_resource type="PackedScene" uid="uid://cycuq5htvpvmq" path="res://Scenes/Props/time_machine.tscn" id="6_u2nt4"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rlixt"]
+sky_top_color = Color(0.4229227, 0.76572925, 0.8838725, 1)
+sky_horizon_color = Color(0.5337138, 0.59545445, 0.8570178, 1)
+ground_bottom_color = Color(0.5292294, 0.54733264, 0.8501173, 1)
+ground_horizon_color = Color(0.53333336, 0.59607846, 0.85882354, 1)
+
+[sub_resource type="Sky" id="Sky_f6udf"]
+sky_material = SubResource("ProceduralSkyMaterial_rlixt")
+
+[sub_resource type="Environment" id="Environment_sblpm"]
+background_mode = 2
+sky = SubResource("Sky_f6udf")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8gbba"]
+albedo_color = Color(0, 0.36511937, 0.11451622, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jjvhh"]
+albedo_color = Color(0.12486667, 0.12486667, 0.12486666, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4gjug"]
+size = Vector3(2, 3, 4)
+
+[node name="Present" type="Node3D" unique_id=1663204126]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1935148577]
+environment = SubResource("Environment_sblpm")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1257233120]
+transform = Transform3D(1, 0, 0, 0, 0.49999988, 0.8660255, 0, -0.8660255, 0.49999988, 0, 15, 0)
+light_color = Color(1, 0.88, 0.52, 1)
+light_angular_distance = 4.0
+shadow_enabled = true
+
+[node name="Ground" type="Node3D" parent="." unique_id=19719789]
+
+[node name="Park grass" type="CSGBox3D" parent="Ground" unique_id=216330132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.014504433, -0.5, 0.0006942749)
+use_collision = true
+size = Vector3(48, 1, 48)
+material = SubResource("StandardMaterial3D_8gbba")
+
+[node name="Block1" type="CSGBox3D" parent="Ground" unique_id=529099929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.985497, -0.5, 0.0006942749)
+use_collision = true
+size = Vector3(48, 1, 48)
+material = SubResource("StandardMaterial3D_8gbba")
+
+[node name="Block2" type="CSGBox3D" parent="Ground" unique_id=682893884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.014503, -0.5, 0.0006942749)
+use_collision = true
+size = Vector3(48, 1, 48)
+material = SubResource("StandardMaterial3D_8gbba")
+
+[node name="Block3" type="CSGBox3D" parent="Ground" unique_id=1461087361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.014503479, -0.5, 58.000694)
+use_collision = true
+size = Vector3(48, 1, 48)
+material = SubResource("StandardMaterial3D_8gbba")
+
+[node name="Block4" type="CSGBox3D" parent="Ground" unique_id=122981781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.014503479, -0.5, -57.999306)
+use_collision = true
+size = Vector3(48, 1, 48)
+material = SubResource("StandardMaterial3D_8gbba")
+
+[node name="Block5" type="CSGBox3D" parent="Ground" unique_id=1624257385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.014503, -0.5, -57.999306)
+use_collision = true
+size = Vector3(48, 1, 48)
+material = SubResource("StandardMaterial3D_8gbba")
+
+[node name="Block6" type="CSGBox3D" parent="Ground" unique_id=423645277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.985497, -0.5, -57.999306)
+use_collision = true
+size = Vector3(48, 1, 48)
+material = SubResource("StandardMaterial3D_8gbba")
+
+[node name="Block7" type="CSGBox3D" parent="Ground" unique_id=1275120428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.985497, -0.5, 58.000694)
+use_collision = true
+size = Vector3(48, 1, 48)
+material = SubResource("StandardMaterial3D_8gbba")
+
+[node name="Block8" type="CSGBox3D" parent="Ground" unique_id=278583346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.014503, -0.5, 58.000694)
+use_collision = true
+size = Vector3(48, 1, 48)
+material = SubResource("StandardMaterial3D_8gbba")
+
+[node name="Road1" type="CSGBox3D" parent="Ground" unique_id=1857908265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, -0.8, 0)
+use_collision = true
+size = Vector3(10, 1, 164)
+material = SubResource("StandardMaterial3D_jjvhh")
+
+[node name="Road2" type="CSGBox3D" parent="Ground" unique_id=1250390492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -0.8, 0)
+use_collision = true
+size = Vector3(10, 1, 164)
+material = SubResource("StandardMaterial3D_jjvhh")
+
+[node name="Road3" type="CSGBox3D" parent="Ground" unique_id=958569544]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.8, -29)
+use_collision = true
+size = Vector3(10, 1, 164)
+material = SubResource("StandardMaterial3D_jjvhh")
+
+[node name="Road4" type="CSGBox3D" parent="Ground" unique_id=1889215369]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.8, 29)
+use_collision = true
+size = Vector3(10, 1, 164)
+material = SubResource("StandardMaterial3D_jjvhh")
+
+[node name="Houses" type="Node3D" parent="." unique_id=1504759129]
+
+[node name="Park" type="Node3D" parent="." unique_id=524998926]
+
+[node name="Park" parent="Park" unique_id=345770901 instance=ExtResource("1_q5mwd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+
+[node name="Decorations" type="Node3D" parent="." unique_id=1391169409]
+
+[node name="Player" parent="." unique_id=1889466807 instance=ExtResource("2_ljibq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="shader" parent="." unique_id=420880872 instance=ExtResource("3_dkhl5")]
+
+[node name="Dialogue trigger" parent="." unique_id=479584998 instance=ExtResource("4_o18ee")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1, 0)
+line = "sebboh-1"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dialogue trigger" unique_id=1211451397]
+shape = SubResource("BoxShape3D_4gjug")
+debug_color = Color(0, 0.6, 0.69803923, 0.61960787)
+
+[node name="Time machine" parent="." unique_id=1232269224 instance=ExtResource("6_u2nt4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 2)

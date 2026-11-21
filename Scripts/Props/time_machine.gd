@@ -18,7 +18,10 @@ func _process(delta: float) -> void:
 			label.modulate.a += 0.1
 		
 		if Input.is_action_just_pressed("interact"):
-			Global.time = "past"
+			if Global.time == "present":
+				Global.time = "past"
+			elif Global.time == "past":
+				Global.time = "present"
 	else:
 		if label.modulate.a > 0:
 			label.modulate.a -= 0.12

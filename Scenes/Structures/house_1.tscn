@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ccrj76nxsj6av"]
 
-[ext_resource type="PackedScene" uid="uid://djfs10dko76k8" path="res://Models/house_1.tscn" id="1_tw1m5"]
+[ext_resource type="PackedScene" uid="uid://djfs10dko76k8" path="res://Scenes/Houses/house_1.tscn" id="1_tw1m5"]
 
 [node name="House1" type="Node3D" unique_id=289784160]
 

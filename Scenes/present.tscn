@@ -1,10 +1,8 @@
 [gd_scene format=3 uid="uid://bp3njkbocqjt"]
 
 [ext_resource type="PackedScene" uid="uid://cnnhv4q44oebi" path="res://Scenes/Player/Player.tscn" id="1_jjgbg"]
-[ext_resource type="PackedScene" uid="uid://ccrj76nxsj6av" path="res://Scenes/Structures/house_1.tscn" id="1_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://bf3020hhchvxj" path="res://Scenes/Shaders/shader.tscn" id="2_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://sk2md2aw7lrx" path="res://Scenes/Dialogue/dialogue_trigger.tscn" id="3_8gbba"]
-[ext_resource type="PackedScene" uid="uid://xflc44cy41c5" path="res://Scenes/Structures/house_2.tscn" id="5_kry3j"]
 [ext_resource type="PackedScene" uid="uid://cycuq5htvpvmq" path="res://Scenes/Props/time_machine.tscn" id="6_21xkr"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rlixt"]
@@ -27,13 +25,15 @@ albedo_color = Color(0.12486667, 0.12486667, 0.12486666, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_4gjug"]
 size = Vector3(2, 3, 4)
 
-[node name="Main" type="Node3D" unique_id=1663204126]
+[node name="Present" type="Node3D" unique_id=1663204126]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1935148577]
 environment = SubResource("Environment_sblpm")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1257233120]
 transform = Transform3D(1, 0, 0, 0, 0.4999999, 0.86602545, 0, -0.86602545, 0.4999999, 0, 15, 0)
+light_color = Color(0.844346, 0.99012524, 0.96702546, 1)
+light_angular_distance = 4.0
 shadow_enabled = true
 
 [node name="Ground" type="Node3D" parent="." unique_id=19719789]
@@ -118,12 +118,6 @@ material = SubResource("StandardMaterial3D_jjvhh")
 
 [node name="Houses" type="Node3D" parent="." unique_id=1504759129]
 
-[node name="House1" parent="Houses" unique_id=289784160 instance=ExtResource("1_jjvhh")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -42, 5, -7)
-
-[node name="House2" parent="Houses" unique_id=1517698879 instance=ExtResource("1_jjvhh")]
-transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, 1.509958e-07, 0, 1, -42, 5, 7)
-
 [node name="Park" type="Node3D" parent="." unique_id=524998926]
 
 [node name="Decorations" type="Node3D" parent="." unique_id=1391169409]
@@ -140,9 +134,6 @@ line = "sebboh-1"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Dialogue trigger" unique_id=1211451397]
 shape = SubResource("BoxShape3D_4gjug")
 debug_color = Color(0, 0.6, 0.69803923, 0.61960787)
-
-[node name="House2" parent="." unique_id=428652697 instance=ExtResource("5_kry3j")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -59, 0, 15)
 
 [node name="Time machine" parent="." unique_id=1232269224 instance=ExtResource("6_21xkr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 2)

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cot2moxrkni2b"]
+
+[ext_resource type="PackedScene" uid="uid://dbftnu3nlglm" path="res://Models/tower.glb" id="1_p08i1"]
+[ext_resource type="PackedScene" uid="uid://dmsh1uboimgcf" path="res://Models/teetertotter.glb" id="2_36438"]
+[ext_resource type="PackedScene" uid="uid://c8fwp7ujsck06" path="res://Models/swingset.glb" id="3_rsv4k"]
+
+[node name="Park" type="Node3D" unique_id=345770901]
+
+[node name="teetertotter" parent="." unique_id=1583736843 instance=ExtResource("2_36438")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.8375721, 0, 11)
+
+[node name="swingset" parent="." unique_id=716327530 instance=ExtResource("3_rsv4k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, 7)
+
+[node name="tower" parent="." unique_id=1499868356 instance=ExtResource("1_p08i1")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)

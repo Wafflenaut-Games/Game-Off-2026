@@ -5,13 +5,13 @@ extends CharacterBody3D
 @onready var spring: SpringArm3D = $neck/camyaw/campitch/SpringArm3D
 @onready var camera: Camera3D = $neck/camyaw/campitch/SpringArm3D/Camera3D
 
-@export var mouse_sens = 0.6
+var mouse_sens = 0.6
 
-@export var walk_speed = 6.0
+var walk_speed = 6.0
 
-var jump_velocity = 8
+var jump_velocity = 9
 
-const GRAV = 34
+const GRAV = 28
 
 
 func _ready() -> void:
@@ -31,8 +31,6 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	
-	
 	
 	# Add the gravity.
 	if not is_on_floor():
