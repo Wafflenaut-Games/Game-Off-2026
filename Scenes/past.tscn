@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dxbjn6k3k7dbj"]
 
+[ext_resource type="PackedScene" uid="uid://dk5ttpoddi566" path="res://Scenes/Houses/house_1_mirror.tscn" id="1_i2sxu"]
 [ext_resource type="PackedScene" uid="uid://cot2moxrkni2b" path="res://Scenes/Props/park.tscn" id="1_q5mwd"]
+[ext_resource type="PackedScene" uid="uid://djfs10dko76k8" path="res://Scenes/Houses/house_1.tscn" id="2_dkhl5"]
 [ext_resource type="PackedScene" uid="uid://cnnhv4q44oebi" path="res://Scenes/Player/Player.tscn" id="2_ljibq"]
 [ext_resource type="PackedScene" uid="uid://bf3020hhchvxj" path="res://Scenes/Shaders/shader.tscn" id="3_dkhl5"]
 [ext_resource type="PackedScene" uid="uid://sk2md2aw7lrx" path="res://Scenes/Dialogue/dialogue_trigger.tscn" id="4_o18ee"]
@@ -120,6 +122,12 @@ size = Vector3(10, 1, 164)
 material = SubResource("StandardMaterial3D_jjvhh")
 
 [node name="Houses" type="Node3D" parent="." unique_id=1504759129]
+
+[node name="house1mirror" parent="Houses" unique_id=1580593898 instance=ExtResource("1_i2sxu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, -0.1, -7)
+
+[node name="house1" parent="Houses" unique_id=1447159000 instance=ExtResource("2_dkhl5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, -0.1, 7)
 
 [node name="Park" type="Node3D" parent="." unique_id=524998926]
 

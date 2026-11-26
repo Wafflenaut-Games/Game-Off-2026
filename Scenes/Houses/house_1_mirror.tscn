@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://dk5ttpoddi566"]
 
-[ext_resource type="PackedScene" uid="uid://d1xhqawm15db6" path="res://Models/house1mirror.blend" id="1_0jqpa"]
+[ext_resource type="PackedScene" uid="uid://xjlovho2mwc8" path="res://Models/house1mirror.glb" id="1_ptcyx"]
 
 [node name="house1mirror" type="Node3D" unique_id=1580593898]
 
-[node name="house1mirror" parent="." unique_id=1943105271 instance=ExtResource("1_0jqpa")]
+[node name="house1mirror" parent="." unique_id=1063180929 instance=ExtResource("1_ptcyx")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
