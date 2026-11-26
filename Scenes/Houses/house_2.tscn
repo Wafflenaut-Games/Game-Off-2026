@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dir23h6mc0tdg" path="res://Models/house2.glb" id="1_7uwhi"]
 
-[node name="House2" type="Node3D" unique_id=428652697]
+[node name="house2" type="Node3D" unique_id=143321272]
 
 [node name="house2" parent="." unique_id=947760678 instance=ExtResource("1_7uwhi")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)

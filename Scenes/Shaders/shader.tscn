@@ -6,7 +6,7 @@
 render_priority = 0
 shader = ExtResource("1_kn57g")
 shader_parameter/TwixelAngle = 45.0
-shader_parameter/PixelSize = 2.0
+shader_parameter/PixelSize = 1.0
 shader_parameter/FogColor = Color(0, 0, 0, 1)
 shader_parameter/FogStart = 25.0
 shader_parameter/FogEnd = 300.0

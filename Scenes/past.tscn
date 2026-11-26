@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://dxbjn6k3k7dbj"]
 
 [ext_resource type="PackedScene" uid="uid://dk5ttpoddi566" path="res://Scenes/Houses/house_1_mirror.tscn" id="1_i2sxu"]
-[ext_resource type="PackedScene" uid="uid://cot2moxrkni2b" path="res://Scenes/Props/park.tscn" id="1_q5mwd"]
+[ext_resource type="PackedScene" uid="uid://cot2moxrkni2b" path="res://Scenes/Structures/park.tscn" id="1_q5mwd"]
 [ext_resource type="PackedScene" uid="uid://djfs10dko76k8" path="res://Scenes/Houses/house_1.tscn" id="2_dkhl5"]
 [ext_resource type="PackedScene" uid="uid://cnnhv4q44oebi" path="res://Scenes/Player/Player.tscn" id="2_ljibq"]
 [ext_resource type="PackedScene" uid="uid://bf3020hhchvxj" path="res://Scenes/Shaders/shader.tscn" id="3_dkhl5"]
+[ext_resource type="PackedScene" uid="uid://xflc44cy41c5" path="res://Scenes/Houses/house_2.tscn" id="3_o18ee"]
 [ext_resource type="PackedScene" uid="uid://sk2md2aw7lrx" path="res://Scenes/Dialogue/dialogue_trigger.tscn" id="4_o18ee"]
+[ext_resource type="PackedScene" uid="uid://mrv2aepjdyv2" path="res://Scenes/Props/fence.tscn" id="5_o18ee"]
 [ext_resource type="PackedScene" uid="uid://cycuq5htvpvmq" path="res://Scenes/Props/time_machine.tscn" id="6_u2nt4"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rlixt"]
@@ -103,6 +105,18 @@ use_collision = true
 size = Vector3(10, 1, 164)
 material = SubResource("StandardMaterial3D_jjvhh")
 
+[node name="Road5" type="CSGBox3D" parent="Ground" unique_id=1610591580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87, -0.8, 0)
+use_collision = true
+size = Vector3(10, 1, 164)
+material = SubResource("StandardMaterial3D_jjvhh")
+
+[node name="Road6" type="CSGBox3D" parent="Ground" unique_id=887411449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 87, -0.8, 0)
+use_collision = true
+size = Vector3(10, 1, 164)
+material = SubResource("StandardMaterial3D_jjvhh")
+
 [node name="Road2" type="CSGBox3D" parent="Ground" unique_id=1250390492]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -0.8, 0)
 use_collision = true
@@ -115,19 +129,192 @@ use_collision = true
 size = Vector3(10, 1, 164)
 material = SubResource("StandardMaterial3D_jjvhh")
 
+[node name="Road7" type="CSGBox3D" parent="Ground" unique_id=1326809992]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.8, -87)
+use_collision = true
+size = Vector3(10, 1, 184)
+material = SubResource("StandardMaterial3D_jjvhh")
+
 [node name="Road4" type="CSGBox3D" parent="Ground" unique_id=1889215369]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.8, 29)
 use_collision = true
 size = Vector3(10, 1, 164)
 material = SubResource("StandardMaterial3D_jjvhh")
 
+[node name="Road8" type="CSGBox3D" parent="Ground" unique_id=797366644]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.8, 87)
+use_collision = true
+size = Vector3(10, 1, 184)
+material = SubResource("StandardMaterial3D_jjvhh")
+
 [node name="Houses" type="Node3D" parent="." unique_id=1504759129]
 
-[node name="house1mirror" parent="Houses" unique_id=1580593898 instance=ExtResource("1_i2sxu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, -0.1, -7)
+[node name="block1" type="Node3D" parent="Houses" unique_id=2147375943]
 
-[node name="house1" parent="Houses" unique_id=1447159000 instance=ExtResource("2_dkhl5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, -0.1, 7)
+[node name="house1mirror" parent="Houses/block1" unique_id=1580593898 instance=ExtResource("1_i2sxu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, -7)
+
+[node name="house1" parent="Houses/block1" unique_id=1447159000 instance=ExtResource("2_dkhl5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, 7)
+
+[node name="house1mirror2" parent="Houses/block1" unique_id=1334275614 instance=ExtResource("1_i2sxu")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, 7)
+
+[node name="house4" parent="Houses/block1" unique_id=983699549 instance=ExtResource("2_dkhl5")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, -7)
+
+[node name="house2" parent="Houses/block1" unique_id=143321272 instance=ExtResource("3_o18ee")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -58, 0, 15)
+
+[node name="house3" parent="Houses/block1" unique_id=685919223 instance=ExtResource("3_o18ee")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -58, 0, -15)
+
+[node name="block2" type="Node3D" parent="Houses" unique_id=764506314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 58)
+
+[node name="house1mirror" parent="Houses/block2" unique_id=2040909614 instance=ExtResource("1_i2sxu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, -7)
+
+[node name="house1" parent="Houses/block2" unique_id=766484814 instance=ExtResource("2_dkhl5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, 7)
+
+[node name="house1mirror2" parent="Houses/block2" unique_id=1633953424 instance=ExtResource("1_i2sxu")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, 7)
+
+[node name="house4" parent="Houses/block2" unique_id=346145261 instance=ExtResource("2_dkhl5")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, -7)
+
+[node name="house2" parent="Houses/block2" unique_id=220335989 instance=ExtResource("3_o18ee")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -58, 0, 15)
+
+[node name="house3" parent="Houses/block2" unique_id=1751296024 instance=ExtResource("3_o18ee")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -58, 0, -15)
+
+[node name="block3" type="Node3D" parent="Houses" unique_id=2119676921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 116, 0, 58)
+
+[node name="house1mirror" parent="Houses/block3" unique_id=1939925191 instance=ExtResource("1_i2sxu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, -7)
+
+[node name="house1" parent="Houses/block3" unique_id=604412105 instance=ExtResource("2_dkhl5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, 7)
+
+[node name="house1mirror2" parent="Houses/block3" unique_id=962889459 instance=ExtResource("1_i2sxu")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, 7)
+
+[node name="house4" parent="Houses/block3" unique_id=672250144 instance=ExtResource("2_dkhl5")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, -7)
+
+[node name="house2" parent="Houses/block3" unique_id=1908496076 instance=ExtResource("3_o18ee")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -58, 0, 15)
+
+[node name="house3" parent="Houses/block3" unique_id=1986476916 instance=ExtResource("3_o18ee")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -58, 0, -15)
+
+[node name="block4" type="Node3D" parent="Houses" unique_id=1774689084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 116, 0, 0)
+
+[node name="house1mirror" parent="Houses/block4" unique_id=44001722 instance=ExtResource("1_i2sxu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, -7)
+
+[node name="house1" parent="Houses/block4" unique_id=2073524489 instance=ExtResource("2_dkhl5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, 7)
+
+[node name="house1mirror2" parent="Houses/block4" unique_id=569795661 instance=ExtResource("1_i2sxu")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, 7)
+
+[node name="house4" parent="Houses/block4" unique_id=140438863 instance=ExtResource("2_dkhl5")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, -7)
+
+[node name="house2" parent="Houses/block4" unique_id=264286854 instance=ExtResource("3_o18ee")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -58, 0, 15)
+
+[node name="house3" parent="Houses/block4" unique_id=1906526288 instance=ExtResource("3_o18ee")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -58, 0, -15)
+
+[node name="block5" type="Node3D" parent="Houses" unique_id=715216938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 116, 0, -58)
+
+[node name="house1mirror" parent="Houses/block5" unique_id=824516938 instance=ExtResource("1_i2sxu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, -7)
+
+[node name="house1" parent="Houses/block5" unique_id=1839127246 instance=ExtResource("2_dkhl5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, 7)
+
+[node name="house1mirror2" parent="Houses/block5" unique_id=278166800 instance=ExtResource("1_i2sxu")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, 7)
+
+[node name="house4" parent="Houses/block5" unique_id=1375354480 instance=ExtResource("2_dkhl5")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, -7)
+
+[node name="house2" parent="Houses/block5" unique_id=608175988 instance=ExtResource("3_o18ee")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -58, 0, 15)
+
+[node name="house3" parent="Houses/block5" unique_id=115391015 instance=ExtResource("3_o18ee")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -58, 0, -15)
+
+[node name="block6" type="Node3D" parent="Houses" unique_id=1752419103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -58)
+
+[node name="house1mirror" parent="Houses/block6" unique_id=1517879802 instance=ExtResource("1_i2sxu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, -7)
+
+[node name="house1" parent="Houses/block6" unique_id=1434639060 instance=ExtResource("2_dkhl5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, 7)
+
+[node name="house1mirror2" parent="Houses/block6" unique_id=353494286 instance=ExtResource("1_i2sxu")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, 7)
+
+[node name="house4" parent="Houses/block6" unique_id=1800324412 instance=ExtResource("2_dkhl5")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, -7)
+
+[node name="house2" parent="Houses/block6" unique_id=1967298968 instance=ExtResource("3_o18ee")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -58, 0, 15)
+
+[node name="house3" parent="Houses/block6" unique_id=1724253720 instance=ExtResource("3_o18ee")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -58, 0, -15)
+
+[node name="block7" type="Node3D" parent="Houses" unique_id=970042728]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -116)
+
+[node name="house1mirror" parent="Houses/block7" unique_id=1070166681 instance=ExtResource("1_i2sxu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, -7)
+
+[node name="house1" parent="Houses/block7" unique_id=763494971 instance=ExtResource("2_dkhl5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, 7)
+
+[node name="house1mirror2" parent="Houses/block7" unique_id=1264231016 instance=ExtResource("1_i2sxu")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, 7)
+
+[node name="house4" parent="Houses/block7" unique_id=240235752 instance=ExtResource("2_dkhl5")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, -7)
+
+[node name="house2" parent="Houses/block7" unique_id=1151079207 instance=ExtResource("3_o18ee")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -58, 0, 15)
+
+[node name="house3" parent="Houses/block7" unique_id=431079146 instance=ExtResource("3_o18ee")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -58, 0, -15)
+
+[node name="block8" type="Node3D" parent="Houses" unique_id=1502004336]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="house1mirror" parent="Houses/block8" unique_id=84213784 instance=ExtResource("1_i2sxu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, -7)
+
+[node name="house1" parent="Houses/block8" unique_id=1107312808 instance=ExtResource("2_dkhl5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, 7)
+
+[node name="house1mirror2" parent="Houses/block8" unique_id=229192136 instance=ExtResource("1_i2sxu")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, 7)
+
+[node name="house4" parent="Houses/block8" unique_id=507925947 instance=ExtResource("2_dkhl5")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, -7)
+
+[node name="house2" parent="Houses/block8" unique_id=135325882 instance=ExtResource("3_o18ee")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -58, 0, 15)
+
+[node name="house3" parent="Houses/block8" unique_id=1130110163 instance=ExtResource("3_o18ee")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -58, 0, -15)
 
 [node name="Park" type="Node3D" parent="." unique_id=524998926]
 
@@ -135,6 +322,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, -0.1, 7)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
 
 [node name="Decorations" type="Node3D" parent="." unique_id=1391169409]
+
+[node name="fences" type="Node3D" parent="Decorations" unique_id=1727520572]
+
+[node name="fence" parent="Decorations/fences" unique_id=460495365 instance=ExtResource("5_o18ee")]
+transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, -12.3, 0, -49)
+
+[node name="fence2" parent="Decorations/fences" unique_id=2078305679 instance=ExtResource("5_o18ee")]
+transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, -17.3, 0, -67)
 
 [node name="Player" parent="." unique_id=1889466807 instance=ExtResource("2_ljibq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)

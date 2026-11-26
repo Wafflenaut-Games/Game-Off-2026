@@ -43,7 +43,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.79999995, 0)
 [node name="campitch" type="Node3D" parent="neck/camyaw" unique_id=2071005214]
 
 [node name="SpringArm3D" type="SpringArm3D" parent="neck/camyaw/campitch" unique_id=1862550768]
-spring_length = 5.0
+spring_length = 4.0
 margin = 0.5
 
 [node name="Camera3D" type="Camera3D" parent="neck/camyaw/campitch/SpringArm3D" unique_id=1771254924]
