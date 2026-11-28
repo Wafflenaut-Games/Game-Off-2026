@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://do678v74888mb" path="res://Scripts/Props/time_machine.gd" id="1_h75na"]
 [ext_resource type="Texture2D" uid="uid://djmiyic431vt7" path="res://Models/Time machine_time machine.png" id="2_613f1"]
+[ext_resource type="FontFile" uid="uid://ma0ugury8ncw" path="res://Fonts/bytebounce.medium.ttf" id="2_gaxxn"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_4gjug"]
 radius = 2.0
@@ -66,6 +67,8 @@ no_depth_test = true
 render_priority = 1
 outline_modulate = Color(0, 0, 0, 0)
 text = "[E] To Interact"
+font = ExtResource("2_gaxxn")
+font_size = 64
 
 [node name="Time machine" type="Node3D" parent="." unique_id=655745699]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)

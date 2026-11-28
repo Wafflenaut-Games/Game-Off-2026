@@ -26,6 +26,10 @@ func _process(delta: float) -> void:
 				Global.time = "past"
 			elif Global.time == "past":
 				Global.time = "present"
+			
+			if Global.objective == "Find Time Machine":
+				await get_tree().create_timer(0.3).timeout
+				Global.objective = "Find Mean Kid"
 	else:
 		if label.modulate.a > 0:
 			label.modulate.a -= 0.12

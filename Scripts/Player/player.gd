@@ -19,7 +19,7 @@ var jump_velocity = 9
 const GRAV = 28
 
 var started_cutscene = false
-var cutscening = true
+var cutscening = false
 var stop_walking = false
 
 

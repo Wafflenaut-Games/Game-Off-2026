@@ -9,7 +9,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if Global.objective != "":
-		text = "Current Objective:\n    " + Global.objective
+		text = "Current Objective:\n    - " + Global.objective
 		visible = true
 	else:
 		visible = false
