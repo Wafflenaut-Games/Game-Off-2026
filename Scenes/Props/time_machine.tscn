@@ -1,28 +1,13 @@
 [gd_scene format=3 uid="uid://cycuq5htvpvmq"]
 
 [ext_resource type="Script" uid="uid://do678v74888mb" path="res://Scripts/Props/time_machine.gd" id="1_h75na"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8oc6l"]
-albedo_color = Color(0.5138526, 0.3304771, 0.21237083, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_4gjug"]
-material = SubResource("StandardMaterial3D_8oc6l")
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_4gjug"]
+[ext_resource type="PackedScene" uid="uid://dgpvnnwli0eu0" path="res://Models/Time machine.glb" id="2_613f1"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_4gjug"]
-radius = 2.1000001
+radius = 2.0
 
 [node name="Time machine" type="Node3D" unique_id=1232269224]
 script = ExtResource("1_h75na")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=892257183]
-mesh = SubResource("BoxMesh_4gjug")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1532509281]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1147022893]
-shape = SubResource("BoxShape3D_4gjug")
 
 [node name="Interaction zone" type="Area3D" parent="." unique_id=700701991]
 
@@ -38,6 +23,9 @@ no_depth_test = true
 render_priority = 1
 outline_modulate = Color(0, 0, 0, 0)
 text = "[E] To Interact"
+
+[node name="Time machine" parent="." unique_id=604433382 instance=ExtResource("2_613f1")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
 
 [connection signal="body_entered" from="Interaction zone" to="." method="_on_interaction_zone_body_entered"]
 [connection signal="body_exited" from="Interaction zone" to="." method="_on_interaction_zone_body_exited"]

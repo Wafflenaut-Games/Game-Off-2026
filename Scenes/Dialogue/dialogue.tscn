@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c0d80y8f0jnef"]
 
 [ext_resource type="Script" uid="uid://c7wlrdf6sffg1" path="res://Scripts/Dialogue/dialogue.gd" id="1_y701c"]
+[ext_resource type="FontFile" uid="uid://ma0ugury8ncw" path="res://Fonts/bytebounce.medium.ttf" id="2_yf3mk"]
 
 [node name="Dialogue" type="CanvasLayer" unique_id=948132412]
 process_mode = 3
@@ -24,12 +25,13 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 30.0
-offset_top = -138.0
+offset_top = -149.0
 offset_right = -16.0
-offset_bottom = -119.0
+offset_bottom = -127.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("2_yf3mk")
+theme_override_font_sizes/font_size = 32
 text = "Example Name"
 autowrap_mode = 2
 
@@ -39,17 +41,18 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 36.0
-offset_top = -114.0
+offset_top = -122.0
 offset_right = -64.0
-offset_bottom = -25.0
+offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("2_yf3mk")
+theme_override_font_sizes/font_size = 32
 text = "This is some yeah default text so lwk u shouldnt be seeing this ur cooked buddy."
 autowrap_mode = 2
 
 [node name="typetimer" type="Timer" parent="." unique_id=500721596]
-wait_time = 0.02
+wait_time = 0.030000000000000002
 autostart = true
 
 [connection signal="timeout" from="typetimer" to="." method="_on_typetimer_timeout"]

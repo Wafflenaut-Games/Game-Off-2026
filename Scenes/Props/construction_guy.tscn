@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bfpo5jtmm6l62"]
+
+[ext_resource type="PackedScene" uid="uid://1jcgkb743py3" path="res://Models/construction worker.glb" id="1_mpe24"]
+[ext_resource type="PackedScene" uid="uid://sk2md2aw7lrx" path="res://Scenes/Dialogue/dialogue_trigger.tscn" id="2_6wegf"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4gjug"]
+radius = 0.4
+height = 3.3000002
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8oc6l"]
+radius = 2.0
+height = 4.0
+
+[node name="Construction guy" type="Node3D" unique_id=725378425]
+
+[node name="construction worker" parent="." unique_id=247920286 instance=ExtResource("1_mpe24")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=310679372]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1126788068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6500001, 0)
+shape = SubResource("CapsuleShape3D_4gjug")
+
+[node name="Dialogue trigger" parent="." unique_id=479584998 instance=ExtResource("2_6wegf")]
+line = "construction"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dialogue trigger" unique_id=873357611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7249999, 0)
+shape = SubResource("CapsuleShape3D_8oc6l")

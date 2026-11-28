@@ -10,6 +10,7 @@ var in_dialogue = false
 
 var scene_text: Dictionary = {}
 var selected_text: Array = []
+var current_line
 
 var speaker_index = 0
 var text_index = 0
@@ -23,6 +24,16 @@ func _process(delta: float) -> void:
 	textbox.visible = in_dialogue
 	text.visible = in_dialogue
 	name_label.visible = in_dialogue
+	
+	if selected_text and speaker_index < selected_text.size():
+		var speaker = selected_text[speaker_index]
+		
+		if speaker[0] == "Sebboh":
+			Global.sebboh_talk = true
+		else:
+			Global.sebboh_talk = false
+	else:
+		Global.sebboh_talk = false
 
 
 func show_line():
@@ -63,10 +74,15 @@ func next_line():
 
 
 func finish():
+	if current_line == "construction":
+		Global.objective = "Find Time Machine"
+	Global.dialoguing = false
 	in_dialogue = false
 
 
 func play(line: String):
+	current_line = line
+	
 	if in_dialogue:
 		if text.visible_ratio < 1:
 			text.visible_ratio = 1

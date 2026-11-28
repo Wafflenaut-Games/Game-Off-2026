@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cfivnkd6arqib"]
+
+[ext_resource type="PackedScene" uid="uid://cocj8eglyymmj" path="res://Models/Sebboh.glb" id="1_430pl"]
+
+[node name="Sebboh" type="Node3D" unique_id=448121508]
+
+[node name="Sebboh" parent="." unique_id=867514915 instance=ExtResource("1_430pl")]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)

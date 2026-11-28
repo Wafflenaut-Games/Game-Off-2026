@@ -5,15 +5,36 @@ signal to_past
 signal to_present
 
 var time = "present"
+var switching = false
+var switch_ready = false
+
+var dialoguing = false
+var sebboh_talk = false
+
+var first_spawn = true
+
+var prev_cam_anglex
+var prev_cam_angley
+
+var objective = ""
 
 
 func _process(delta: float) -> void:
 	match time:
 		"present":
-			print("present")
 			if get_tree().current_scene.name == "Past":
-				get_tree().change_scene_to_file("res://Scenes/present.tscn")
+				switching = true
+				if switch_ready:
+					get_tree().change_scene_to_file("res://Scenes/present.tscn")
+					switch_ready = false
+					switching = false
+					first_spawn = false
+					
 		"past":
-			print("past")
 			if get_tree().current_scene.name == "Present":
-				get_tree().change_scene_to_file("res://Scenes/past.tscn")
+				switching = true
+				if switch_ready:
+					get_tree().change_scene_to_file("res://Scenes/past.tscn")
+					switch_ready = false
+					switching = false
+					first_spawn = false

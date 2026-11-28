@@ -5,5 +5,14 @@
 [node name="Dialogue trigger" type="Area3D" unique_id=479584998]
 script = ExtResource("1_p61bs")
 
+[node name="Label3D" type="Label3D" parent="." unique_id=414423437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+pixel_size = 0.01
+billboard = 1
+no_depth_test = true
+render_priority = 1
+outline_modulate = Color(0, 0, 0, 0)
+text = "[E] To Interact"
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

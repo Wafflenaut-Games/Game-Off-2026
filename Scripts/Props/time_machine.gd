@@ -5,6 +5,8 @@ extends Node3D
 
 var touching = false
 
+var player
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -18,6 +20,8 @@ func _process(delta: float) -> void:
 			label.modulate.a += 0.1
 		
 		if Input.is_action_just_pressed("interact"):
+			player.global_position.x = global_position.x
+			player.global_position.z = global_position.z
 			if Global.time == "present":
 				Global.time = "past"
 			elif Global.time == "past":
@@ -29,6 +33,7 @@ func _process(delta: float) -> void:
 
 func _on_interaction_zone_body_entered(body: Node3D) -> void:
 	if body.is_in_group("player"):
+		player = body
 		touching = true
 
 

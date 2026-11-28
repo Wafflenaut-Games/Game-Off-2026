@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bbc6xufiulusy"]
+
+[ext_resource type="PackedScene" uid="uid://b8u3tnmnw7bmx" path="res://Models/wreckingball.glb" id="1_p38rd"]
+
+[node name="Wrecking ball" type="Node3D" unique_id=716159242]
+
+[node name="wreckingball" parent="." unique_id=147695744 instance=ExtResource("1_p38rd")]
