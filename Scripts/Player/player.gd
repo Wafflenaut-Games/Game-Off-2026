@@ -10,7 +10,7 @@ var time_machine
 
 var mouse_sens = 0.6
 
-var walk_speed = 6.0
+var walk_speed = 6.0 * 3
 
 var state = 0 #0 is idle 1 is walking
 
@@ -84,14 +84,14 @@ func _physics_process(delta: float) -> void:
 	
 	#region Cutscene
 	
-	if Global.cutscene_done:
+	if Global.cutscene_done or 1 == 1:
 		cutscening = false
 		$CutsceneSebboh.visible = false
 	
 	if !Global.first_spawn:
 		cutscening = false
 	
-	if !started_cutscene and Global.first_spawn:
+	if !started_cutscene and Global.first_spawn and 1 == 0:
 		$CutsceneCam.current = true
 		camera.current = false
 		started_cutscene = true

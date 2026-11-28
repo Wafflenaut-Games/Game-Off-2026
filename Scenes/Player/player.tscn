@@ -922,6 +922,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.100000024, 0)
 shape = SubResource("CapsuleShape3D_5ixxa")
 
 [node name="UI" type="Control" parent="." unique_id=756363335]
+z_index = 5
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0

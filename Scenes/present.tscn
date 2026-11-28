@@ -13,14 +13,16 @@
 [ext_resource type="PackedScene" uid="uid://beokayqhyvx7p" path="res://Scenes/Props/tree.tscn" id="6_vk8rp"]
 [ext_resource type="PackedScene" uid="uid://bi1ua5m021bwo" path="res://Scenes/Props/deciduous_tree.tscn" id="7_a448p"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rlixt"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2fqgj"]
+sky_top_color = Color(0.4229227, 0.76572925, 0.8838725, 1)
+sky_horizon_color = Color(0.5337138, 0.59545445, 0.8570178, 1)
+ground_bottom_color = Color(0.5292294, 0.54733264, 0.8501173, 1)
+ground_horizon_color = Color(0.53333336, 0.59607846, 0.85882354, 1)
 
 [sub_resource type="Sky" id="Sky_f6udf"]
-sky_material = SubResource("ProceduralSkyMaterial_rlixt")
+sky_material = SubResource("ProceduralSkyMaterial_2fqgj")
 
-[sub_resource type="Environment" id="Environment_sblpm"]
+[sub_resource type="Environment" id="Environment_cdipk"]
 background_mode = 2
 sky = SubResource("Sky_f6udf")
 
@@ -79,8 +81,8 @@ size = Vector3(1, 3, 3)
 
 [node name="Present" type="Node3D" unique_id=1663204126]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1935148577]
-environment = SubResource("Environment_sblpm")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1651160992]
+environment = SubResource("Environment_cdipk")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1257233120]
 transform = Transform3D(1, 0, 0, 0, 0.4999999, 0.86602545, 0, -0.86602545, 0.4999999, 0, 15, 0)

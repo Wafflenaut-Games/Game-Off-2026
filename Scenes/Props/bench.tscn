@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d1bqoe7q4vk88"]
+
+[ext_resource type="PackedScene" uid="uid://c85w4abfkymyx" path="res://Models/bench.glb" id="1_07hxc"]
+
+[node name="Bench" type="Node3D" unique_id=389446288]
+
+[node name="bench" parent="." unique_id=1333518876 instance=ExtResource("1_07hxc")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0.4, 0)

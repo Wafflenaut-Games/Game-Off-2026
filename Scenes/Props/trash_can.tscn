@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d1tdj4md5q37u"]
+
+[ext_resource type="PackedScene" uid="uid://mml0yl784odn" path="res://Models/trash.glb" id="1_tr2v6"]
+
+[node name="Trash can" type="Node3D" unique_id=1694731525]
+
+[node name="trash" parent="." unique_id=1648067936 instance=ExtResource("1_tr2v6")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)

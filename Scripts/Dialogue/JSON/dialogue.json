@@ -44,5 +44,10 @@
 		[ "Sebboh", [
 			"Keep your eyes open, there's probably a time machine around here."
 		]],
+	],
+	"construction": [
+		[ "Nivlac", [
+			"Hey kid, get out of here!"
+		]],
 	]
 }
