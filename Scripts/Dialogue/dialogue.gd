@@ -87,6 +87,12 @@ func finish():
 	if current_line == "benchguy":
 		Global.objective = "Find a Happy Meal"
 		Global.points.append("benchguy")
+	if current_line == "happymeal":
+		Global.objective = "Deliver Happy Meal to Kid"
+		Global.points.append("happymeal")
+	if current_line == "kid2":
+		Global.objective = "Find Rocks"
+		Global.points.append("kid2")
 	
 	Global.dialoguing = false
 	in_dialogue = false

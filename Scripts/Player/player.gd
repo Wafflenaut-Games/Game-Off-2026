@@ -50,8 +50,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	
 	if black.modulate.a > 0 and !Global.switching:
-		pass
-		#black.modulate.a -= 0.01
+		black.modulate.a -= 0.01
 	
 	if Global.switching:
 		if black.modulate.a < 1:
@@ -97,6 +96,7 @@ func _physics_process(delta: float) -> void:
 		cutscening = false
 	
 	if !started_cutscene and Global.first_spawn:
+		$CutsceneSebboh.visible = true
 		$CutsceneCam.current = true
 		camera.current = false
 		started_cutscene = true

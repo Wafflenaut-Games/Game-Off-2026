@@ -28,7 +28,6 @@ sky_material = SubResource("ProceduralSkyMaterial_rlixt")
 [sub_resource type="Environment" id="Environment_sblpm"]
 background_mode = 2
 sky = SubResource("Sky_cd17s")
-fog_enabled = true
 fog_light_color = Color(0.62508637, 0.8681227, 0.98250574, 1)
 fog_density = 0.002
 fog_sky_affect = 0.2
@@ -419,7 +418,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6000004, 0.7, -18.7)
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.2, 0.9000001, 18.5)
 
 [node name="Player" parent="." unique_id=1889466807 instance=ExtResource("2_ljibq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="shader" parent="." unique_id=420880872 instance=ExtResource("3_dkhl5")]
 

@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://cs5kchwkl4wd"]
 
 [ext_resource type="PackedScene" uid="uid://cirkqnwtn7nrn" path="res://Models/happy meal.glb" id="1_bth3r"]
+[ext_resource type="Script" uid="uid://byx0c2ec518x3" path="res://Scripts/Props/happy_meal.gd" id="1_l26jl"]
 [ext_resource type="PackedScene" uid="uid://sk2md2aw7lrx" path="res://Scenes/Dialogue/dialogue_trigger.tscn" id="2_nrva3"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_4gjug"]
 radius = 1.5
 
 [node name="Happy meal" type="Node3D" unique_id=1726037729]
+script = ExtResource("1_l26jl")
 
 [node name="happy meal" parent="." unique_id=434910369 instance=ExtResource("1_bth3r")]
 transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0, 0)

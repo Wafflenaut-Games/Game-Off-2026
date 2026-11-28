@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://bvjomr38gtsgy" path="res://Models/mulch_ps1 path.png" id="6_fg3c2"]
 [ext_resource type="PackedScene" uid="uid://beokayqhyvx7p" path="res://Scenes/Props/tree.tscn" id="6_vk8rp"]
 [ext_resource type="PackedScene" uid="uid://bi1ua5m021bwo" path="res://Scenes/Props/deciduous_tree.tscn" id="7_a448p"]
+[ext_resource type="PackedScene" uid="uid://dq17jj02whdje" path="res://Models/rock rubble.glb" id="9_vk8rp"]
 [ext_resource type="PackedScene" uid="uid://d1bqoe7q4vk88" path="res://Scenes/Props/bench.tscn" id="10_0bfrm"]
 [ext_resource type="PackedScene" uid="uid://d1tdj4md5q37u" path="res://Scenes/Props/trash_can.tscn" id="11_up83u"]
 [ext_resource type="PackedScene" uid="uid://cs5kchwkl4wd" path="res://Scenes/Props/happy_meal.tscn" id="12_up83u"]
@@ -28,7 +29,6 @@ sky_material = SubResource("ProceduralSkyMaterial_2fqgj")
 [sub_resource type="Environment" id="Environment_cdipk"]
 background_mode = 2
 sky = SubResource("Sky_f6udf")
-fog_enabled = true
 fog_light_color = Color(0.62508637, 0.8681227, 0.98250574, 1)
 fog_density = 0.002
 fog_sky_affect = 0.2
@@ -410,6 +410,12 @@ transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 21, 0, 0)
 
 [node name="Tree3" parent="Park/Trees" unique_id=857618188 instance=ExtResource("6_vk8rp")]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 18, 0, -9)
+
+[node name="rock rubble" parent="Park" unique_id=1446961771 instance=ExtResource("9_vk8rp")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 6, 0, -2)
+
+[node name="rock rubble2" parent="Park" unique_id=1830322427 instance=ExtResource("9_vk8rp")]
+transform = Transform3D(-3.934025e-08, 0, 0.9, 0, 0.9, 0, -0.9, 0, -3.934025e-08, -9, 0, -5)
 
 [node name="Decorations" type="Node3D" parent="." unique_id=712869188]
 

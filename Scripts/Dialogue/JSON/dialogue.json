@@ -71,5 +71,36 @@
 		[ "Guy", [
 			"Nah bro, it's gonna take me at least a week to finish this."
 		]],
-	]
+	],
+	"happymeal": [
+		[ "Nivlac", [
+			"Wow, I guess it really did take him a week to finish it."
+		]],
+		[ "Sebboh", [
+			"Let's pretend it's full and give it to that kid, maybe then he will leave."
+		]],
+	],
+	"kid2": [
+		[ "Nivlac", [
+			"Hey kid, I have McDonald's for you."
+		]],
+		[ "Kid", [
+			"Wow, really?"
+		]],
+		[ "Nivlac", [
+			"Yep! Here you go."
+		]],
+		[ "Kid", [
+			"Hey! Are you tryna trick me or something? This is just an empty box!"
+		]],
+		[ "Nivlac", [
+			"Dang it, he's on to us."
+		]],
+		[ "Sebboh", [
+			"I know! If we fill it with rocks, it will feel empty."
+		]],
+		[ "Nivlac", [
+			"Good idea!"
+		]],
+	],
 }

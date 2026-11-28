@@ -25,7 +25,6 @@ var points: Array = []
 
 
 func _process(delta: float) -> void:
-	#Engine.time_scale = 2
 	match time:
 		"present":
 			if get_tree().current_scene.name == "Past":

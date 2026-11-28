@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b3esj6f7x448c"]
 
+[ext_resource type="Script" uid="uid://cw8l6ne581773" path="res://Scripts/Props/kid.gd" id="1_c4bcy"]
 [ext_resource type="PackedScene" uid="uid://dc7038o784a24" path="res://Models/kid.glb" id="1_k6wf7"]
 [ext_resource type="PackedScene" uid="uid://sk2md2aw7lrx" path="res://Scenes/Dialogue/dialogue_trigger.tscn" id="2_6hyub"]
 
@@ -8,6 +9,7 @@ radius = 1.4
 height = 2.8
 
 [node name="Kid" type="Node3D" unique_id=1680737333]
+script = ExtResource("1_c4bcy")
 
 [node name="kid" parent="." unique_id=1674192294 instance=ExtResource("1_k6wf7")]
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, -0.16914055, 0)
