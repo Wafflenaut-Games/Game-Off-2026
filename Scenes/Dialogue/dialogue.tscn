@@ -25,9 +25,9 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 30.0
-offset_top = -149.0
+offset_top = -111.0
 offset_right = -16.0
-offset_bottom = -127.0
+offset_bottom = -89.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("2_yf3mk")
@@ -41,18 +41,18 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 36.0
-offset_top = -122.0
+offset_top = -84.0
 offset_right = -64.0
-offset_bottom = -15.0
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("2_yf3mk")
 theme_override_font_sizes/font_size = 32
-text = "This is some yeah default text so lwk u shouldnt be seeing this ur cooked buddy."
+text = "Rumor has it the Mayor got called old and bald by a kid at the park, and he wasn't very happy about it."
 autowrap_mode = 2
 
 [node name="typetimer" type="Timer" parent="." unique_id=500721596]
-wait_time = 0.030000000000000002
+wait_time = 0.03
 autostart = true
 
 [connection signal="timeout" from="typetimer" to="." method="_on_typetimer_timeout"]

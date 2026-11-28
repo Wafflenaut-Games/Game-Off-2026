@@ -1,8 +1,19 @@
 [gd_scene format=3 uid="uid://cs5kchwkl4wd"]
 
 [ext_resource type="PackedScene" uid="uid://cirkqnwtn7nrn" path="res://Models/happy meal.glb" id="1_bth3r"]
+[ext_resource type="PackedScene" uid="uid://sk2md2aw7lrx" path="res://Scenes/Dialogue/dialogue_trigger.tscn" id="2_nrva3"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4gjug"]
+radius = 1.5
 
 [node name="Happy meal" type="Node3D" unique_id=1726037729]
 
 [node name="happy meal" parent="." unique_id=434910369 instance=ExtResource("1_bth3r")]
 transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0, 0)
+
+[node name="Dialogue trigger" parent="." unique_id=479584998 instance=ExtResource("2_nrva3")]
+line = "happymeal"
+requirement = "benchguy"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dialogue trigger" unique_id=1490279494]
+shape = SubResource("SphereShape3D_4gjug")

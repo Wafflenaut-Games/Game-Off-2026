@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://d1bqoe7q4vk88" path="res://Scenes/Props/bench.tscn" id="8_cd17s"]
 [ext_resource type="PackedScene" uid="uid://d1tdj4md5q37u" path="res://Scenes/Props/trash_can.tscn" id="9_x5iec"]
 [ext_resource type="PackedScene" uid="uid://b3esj6f7x448c" path="res://Scenes/Props/kid.tscn" id="10_vqwvk"]
+[ext_resource type="PackedScene" uid="uid://bdcwv2vtma1wr" path="res://Scenes/Props/benchguy.tscn" id="11_g0bm5"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rlixt"]
 sky_top_color = Color(0.4229227, 0.76572925, 0.8838725, 1)
@@ -27,6 +28,10 @@ sky_material = SubResource("ProceduralSkyMaterial_rlixt")
 [sub_resource type="Environment" id="Environment_sblpm"]
 background_mode = 2
 sky = SubResource("Sky_cd17s")
+fog_enabled = true
+fog_light_color = Color(0.62508637, 0.8681227, 0.98250574, 1)
+fog_density = 0.002
+fog_sky_affect = 0.2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8gbba"]
 albedo_color = Color(0, 0.36511937, 0.11451622, 1)
@@ -374,7 +379,7 @@ transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -21, 0, 16)
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 7, 0, -7)
 
 [node name="deciduoustree5" parent="Decorations/trees" unique_id=1080942036 instance=ExtResource("7_u2nt4")]
-transform = Transform3D(-0.12940952, 0, 0.4829629, 0, 0.5, 0, -0.4829629, 0, -0.12940952, 20, 0, -17)
+transform = Transform3D(-0.12940952, 0, 0.4829629, 0, 0.5, 0, -0.4829629, 0, -0.12940952, 16.9, 0, -19.3)
 
 [node name="Tree5" parent="Decorations/trees" unique_id=86756564 instance=ExtResource("6_8sh62")]
 transform = Transform3D(1.2999998, 0, 0, 0, 1.3000001, 0, 0, 0, 1.2999998, -13, 0, -13.497)
@@ -394,10 +399,10 @@ transform = Transform3D(-0.35000002, 0, 0.60621774, 0, 0.7, 0, -0.60621774, 0, -
 [node name="benches" type="Node3D" parent="Decorations" unique_id=1150783453]
 
 [node name="Bench" parent="Decorations/benches" unique_id=389446288 instance=ExtResource("8_cd17s")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8, 0, -18)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8, 0.2, -18)
 
 [node name="Bench2" parent="Decorations/benches" unique_id=1066226735 instance=ExtResource("8_cd17s")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, 18)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0.3, 18)
 
 [node name="trash" type="Node3D" parent="Decorations" unique_id=1161824052]
 
@@ -408,7 +413,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0, 19)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3999996, 0, -21)
 
 [node name="Kid" parent="Decorations" unique_id=1680737333 instance=ExtResource("10_vqwvk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6000004, 0.5, -18.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6000004, 0.7, -18.7)
+
+[node name="Benchguy" parent="Decorations" unique_id=1153509191 instance=ExtResource("11_g0bm5")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.2, 0.9000001, 18.5)
 
 [node name="Player" parent="." unique_id=1889466807 instance=ExtResource("2_ljibq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -424,4 +432,4 @@ shape = SubResource("BoxShape3D_4gjug")
 debug_color = Color(0, 0.6, 0.69803923, 0.61960787)
 
 [node name="Time machine" parent="." unique_id=1232269224 instance=ExtResource("6_u2nt4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.55, 2)
+transform = Transform3D(-0.9659258, 0, -0.25881907, 0, 1, 0, 0.25881907, 0, -0.9659258, 21, 0.57478034, -17)

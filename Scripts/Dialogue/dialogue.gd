@@ -77,10 +77,16 @@ func finish():
 	if current_line == "opening":
 		Global.objective = "Talk to Construction Worker"
 		Global.cutscene_done = true
+		Global.points.append("opening")
 	if current_line == "construction":
 		Global.objective = "Find Time Machine"
+		Global.points.append("construction")
 	if current_line == "kid1":
 		Global.objective = "Find a Happy Meal"
+		Global.points.append("kid1")
+	if current_line == "benchguy":
+		Global.objective = "Find a Happy Meal"
+		Global.points.append("benchguy")
 	
 	Global.dialoguing = false
 	in_dialogue = false

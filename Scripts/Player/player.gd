@@ -10,7 +10,7 @@ var time_machine
 
 var mouse_sens = 0.6
 
-var walk_speed = 6.0 * 3
+var walk_speed = 6.0
 
 var state = 0 #0 is idle 1 is walking
 
@@ -19,7 +19,7 @@ var jump_velocity = 9
 const GRAV = 28
 
 var started_cutscene = false
-var cutscening = false
+var cutscening = true
 var stop_walking = false
 
 
@@ -50,7 +50,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	
 	if black.modulate.a > 0 and !Global.switching:
-		black.modulate.a -= 0.01
+		pass
+		#black.modulate.a -= 0.01
 	
 	if Global.switching:
 		if black.modulate.a < 1:
@@ -84,14 +85,18 @@ func _physics_process(delta: float) -> void:
 	
 	#region Cutscene
 	
-	if Global.cutscene_done or 1 == 1:
+	if Global.cutscene_done and cutscening:
+		if !Global.faded:
+			$AnimationPlayer.play("fade")
+			Global.faded = true
+		await get_tree().create_timer(1).timeout
 		cutscening = false
 		$CutsceneSebboh.visible = false
 	
 	if !Global.first_spawn:
 		cutscening = false
 	
-	if !started_cutscene and Global.first_spawn and 1 == 0:
+	if !started_cutscene and Global.first_spawn:
 		$CutsceneCam.current = true
 		camera.current = false
 		started_cutscene = true

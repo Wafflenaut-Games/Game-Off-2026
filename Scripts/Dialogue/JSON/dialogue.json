@@ -13,7 +13,7 @@
 			"Why, yes it is, Nivlac! I cant wait to go to the park!"
 		]],
 		[ "Nivlac", [
-			"Me neither! Its my favorite park in the whole wide world!",
+			"Me neither! It's my favorite park in the whole wide world!",
 			"WHAT?! WHAT HAPPENED TO MY PARK?",
 			"NOOOOOOOOOOOOOOOO!!!"
 		]],
@@ -57,5 +57,19 @@
 		[ "Nivlac", [
 			"McDonald's, huh?"
 		]]
+	],
+	"benchguy": [
+		[ "Nivlac", [
+			"Hey mister, can I have your happy meal? It's really important."
+		]],
+		[ "Guy", [
+			"No way, this is mine!"
+		]],
+		[ "Nivlac", [
+			"Can I at least have the box then?"
+		]],
+		[ "Guy", [
+			"Nah bro, it's gonna take me at least a week to finish this."
+		]],
 	]
 }

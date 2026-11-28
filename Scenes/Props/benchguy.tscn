@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bdcwv2vtma1wr"]
+
+[ext_resource type="PackedScene" uid="uid://clfsowfvvtdf" path="res://Models/benchguy.glb" id="1_un8fw"]
+[ext_resource type="PackedScene" uid="uid://cirkqnwtn7nrn" path="res://Models/happy meal.glb" id="2_8xw6i"]
+[ext_resource type="PackedScene" uid="uid://sk2md2aw7lrx" path="res://Scenes/Dialogue/dialogue_trigger.tscn" id="3_m3oie"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_8oc6l"]
+radius = 2.8
+
+[node name="Benchguy" type="Node3D" unique_id=1153509191]
+
+[node name="benchguy" parent="." unique_id=1229265093 instance=ExtResource("1_un8fw")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, -1.6735694, 0)
+
+[node name="happy meal" parent="." unique_id=434910369 instance=ExtResource("2_8xw6i")]
+transform = Transform3D(-0.06498489, 0.00022344523, -0.11259181, 0.0098041035, 0.1295172, -0.005401623, 0.11216437, -0.0111914305, -0.06476039, 0.33818617, 0.64617217, 0.5829962)
+
+[node name="Dialogue trigger" parent="." unique_id=479584998 instance=ExtResource("3_m3oie")]
+line = "benchguy"
+requirement = "kid1"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dialogue trigger" unique_id=847731191]
+shape = SubResource("SphereShape3D_8oc6l")

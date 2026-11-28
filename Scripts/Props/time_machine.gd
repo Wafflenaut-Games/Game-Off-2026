@@ -15,24 +15,27 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if touching:
-		if label.modulate.a < 1:
-			label.modulate.a += 0.1
-		
-		if Input.is_action_just_pressed("interact"):
-			player.global_position.x = global_position.x
-			player.global_position.z = global_position.z
-			if Global.time == "present":
-				Global.time = "past"
-			elif Global.time == "past":
-				Global.time = "present"
+	if Global.points.has("construction"):
+		if touching:
+			if label.modulate.a < 1:
+				label.modulate.a += 0.1
 			
-			if Global.objective == "Find Time Machine":
-				await get_tree().create_timer(0.3).timeout
-				Global.objective = "Find Mean Kid"
+			if Input.is_action_just_pressed("interact"):
+				player.global_position.x = global_position.x
+				player.global_position.z = global_position.z
+				if Global.time == "present":
+					Global.time = "past"
+				elif Global.time == "past":
+					Global.time = "present"
+				
+				if Global.objective == "Find Time Machine":
+					await get_tree().create_timer(0.3).timeout
+					Global.objective = "Find Mean Kid"
+		else:
+			if label.modulate.a > 0:
+				label.modulate.a -= 0.12
 	else:
-		if label.modulate.a > 0:
-			label.modulate.a -= 0.12
+		label.modulate.a = 0
 
 
 func _on_interaction_zone_body_entered(body: Node3D) -> void:

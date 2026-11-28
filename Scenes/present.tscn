@@ -28,6 +28,10 @@ sky_material = SubResource("ProceduralSkyMaterial_2fqgj")
 [sub_resource type="Environment" id="Environment_cdipk"]
 background_mode = 2
 sky = SubResource("Sky_f6udf")
+fog_enabled = true
+fog_light_color = Color(0.62508637, 0.8681227, 0.98250574, 1)
+fog_density = 0.002
+fog_sky_affect = 0.2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m15r6"]
 albedo_color = Color(0, 0.36511937, 0.11451622, 1)
