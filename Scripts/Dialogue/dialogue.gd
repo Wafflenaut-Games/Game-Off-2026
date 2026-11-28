@@ -79,6 +79,9 @@ func finish():
 		Global.cutscene_done = true
 	if current_line == "construction":
 		Global.objective = "Find Time Machine"
+	if current_line == "kid1":
+		Global.objective = "Find a Happy Meal"
+	
 	Global.dialoguing = false
 	in_dialogue = false
 

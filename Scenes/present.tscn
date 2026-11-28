@@ -12,6 +12,9 @@
 [ext_resource type="Texture2D" uid="uid://bvjomr38gtsgy" path="res://Models/mulch_ps1 path.png" id="6_fg3c2"]
 [ext_resource type="PackedScene" uid="uid://beokayqhyvx7p" path="res://Scenes/Props/tree.tscn" id="6_vk8rp"]
 [ext_resource type="PackedScene" uid="uid://bi1ua5m021bwo" path="res://Scenes/Props/deciduous_tree.tscn" id="7_a448p"]
+[ext_resource type="PackedScene" uid="uid://d1bqoe7q4vk88" path="res://Scenes/Props/bench.tscn" id="10_0bfrm"]
+[ext_resource type="PackedScene" uid="uid://d1tdj4md5q37u" path="res://Scenes/Props/trash_can.tscn" id="11_up83u"]
+[ext_resource type="PackedScene" uid="uid://cs5kchwkl4wd" path="res://Scenes/Props/happy_meal.tscn" id="12_up83u"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2fqgj"]
 sky_top_color = Color(0.4229227, 0.76572925, 0.8838725, 1)
@@ -430,6 +433,25 @@ transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08
 transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, 12.700001, 0, 49)
 
 [node name="trees" type="Node3D" parent="Decorations" unique_id=100923689]
+
+[node name="benches" type="Node3D" parent="Decorations" unique_id=305490288]
+
+[node name="Bench" parent="Decorations/benches" unique_id=389446288 instance=ExtResource("10_0bfrm")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8, 0, -18)
+
+[node name="Bench2" parent="Decorations/benches" unique_id=1132319532 instance=ExtResource("10_0bfrm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, 18)
+
+[node name="trash" type="Node3D" parent="Decorations" unique_id=1805070241]
+
+[node name="Trash can" parent="Decorations/trash" unique_id=1694731525 instance=ExtResource("11_up83u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0, 19)
+
+[node name="Happy meal" parent="Decorations/trash/Trash can" unique_id=1726037729 instance=ExtResource("12_up83u")]
+transform = Transform3D(0.42495018, 0.25, -0.87000996, -0.34591585, 0.93301266, 0.099143885, 0.83651626, 0.258819, 0.48296288, 0.099999905, 1.1, 0)
+
+[node name="Trash can2" parent="Decorations/trash" unique_id=1846163392 instance=ExtResource("11_up83u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3999996, 0, -21)
 
 [node name="Player" parent="." unique_id=1889466807 instance=ExtResource("1_jjgbg")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -53, 0, 22)

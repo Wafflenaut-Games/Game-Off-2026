@@ -36,7 +36,8 @@
 		]],
 		[ "Construction Worker", [
 			"Well, it was the Mayor's decision.",
-			"Look kid, you didn't hear it from me, but rumor has it the Mayor got called old and bald by a kid at the park, and he wasn't very happy about it."
+			"Look kid, you didn't hear it from me, but...",
+			"Rumor has it the Mayor got called old and bald by a kid at the park, and he wasn't very happy about it."
 		]],
 		[ "Nivlac", [
 			"Gee Sebboh, if only there was a way we could go back and stop that kid from calling him old and bald."
@@ -45,9 +46,16 @@
 			"Keep your eyes open, there's probably a time machine around here."
 		]],
 	],
-	"construction": [
+	"kid1": [
 		[ "Nivlac", [
-			"Hey kid, get out of here!"
+			"Hey kid, scram! Get out of here!"
 		]],
+		[ "Kid", [
+			"What? No way!",
+			"The only thing that could make me leave is McDonald's!"
+		]],
+		[ "Nivlac", [
+			"McDonald's, huh?"
+		]]
 	]
 }
