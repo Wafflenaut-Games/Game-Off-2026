@@ -5,15 +5,23 @@
 		]]
 	],
 	
-	"test": [
+	"opening": [
 		[ "Nivlac", [
-			"yo my name is just fucking calvin backwards wtf",
-			"noo, the park gosh dammit"
+			"It is such a beautiful day out, wouldnt you say Sebboh?"
 		]],
 		[ "Sebboh", [
-			"yo my name is just fucking hobbes backwards wtf",
-			"noo, the park gosh dammit"
+			"Why, yes it is, Nivlac! I cant wait to go to the park!"
 		]],
+		[ "Nivlac", [
+			"Me neither! Its my favorite park in the whole wide world!",
+			"WHAT?! WHAT HAPPENED TO MY PARK?",
+			"NOOOOOOOOOOOOOOOO!!!"
+		]],
+		[ "Sebboh", [
+			"Why would they destroy this park? There was nothing wrong with it.",
+			"Hey, I bet that construction worker over there knows why it was destroyed. Lets go ask him!"
+		]],
+		
 	],
 	
 	"construction": [

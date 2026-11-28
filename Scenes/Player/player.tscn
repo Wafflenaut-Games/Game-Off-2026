@@ -9,7 +9,7 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7pt4t"]
 radius = 0.4
-height = 1.45
+height = 1.725
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_qbkls"]
 
@@ -841,6 +841,44 @@ _data = {
 &"walk": ExtResource("3_ude3g")
 }
 
+[sub_resource type="Animation" id="Animation_t26db"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.5, 0.25, -0.4)]
+}
+
+[sub_resource type="Animation" id="Animation_4wape"]
+resource_name = "hop"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.25, 0.46666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(1.5, 0.25, -0.4), Vector3(1.5, 0.25, -0.4), Vector3(1.5, 0.4, -0.4), Vector3(1.5, 0.25, -0.4)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_t26db"]
+_data = {
+&"RESET": SubResource("Animation_t26db"),
+&"hop": SubResource("Animation_4wape")
+}
+
 [node name="Player" type="CharacterBody3D" unique_id=1889466807 groups=["player"]]
 collision_priority = 20.0
 floor_block_on_wall = false
@@ -848,7 +886,7 @@ floor_max_angle = 0.87266463
 script = ExtResource("1_uvnfx")
 
 [node name="stand_col" type="CollisionShape3D" parent="." unique_id=1500795523]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.725, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8625, 0)
 shape = SubResource("CapsuleShape3D_7pt4t")
 
 [node name="crouchcast" type="RayCast3D" parent="." unique_id=500898344]
@@ -861,6 +899,7 @@ visible = false
 mesh = SubResource("CapsuleMesh_qbkls")
 
 [node name="neck" type="Node3D" parent="." unique_id=864186843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 
 [node name="camyaw" type="Node3D" parent="neck" unique_id=799005382]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.79999995, 0)
@@ -868,11 +907,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.79999995, 0)
 [node name="campitch" type="Node3D" parent="neck/camyaw" unique_id=2071005214]
 
 [node name="SpringArm3D" type="SpringArm3D" parent="neck/camyaw/campitch" unique_id=1862550768]
-spring_length = 4.0
+spring_length = 3.5
 margin = 0.5
 
 [node name="Camera3D" type="Camera3D" parent="neck/camyaw/campitch/SpringArm3D" unique_id=1771254924]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
 
 [node name="interaction_zone" type="Area3D" parent="." unique_id=456142723]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -2873,7 +2912,11 @@ root_node = NodePath("../AnimationPlayer")
 transform = Transform3D(0.70710665, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.70710665, -1.5, 0.2563425, -0.9)
 
 [node name="CutsceneSebboh" parent="." unique_id=652409766 instance=ExtResource("4_ude3g")]
-transform = Transform3D(-0.9999998, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, -0.9999998, 1.5, 0.2563425, -0.39999998)
+transform = Transform3D(-0.9999998, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, -0.9999998, 1.5, 0.25, -0.4)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CutsceneSebboh" unique_id=1261408683]
+libraries/ = SubResource("AnimationLibrary_t26db")
+autoplay = &"hop"
 
 [node name="Goal" type="Label" parent="." unique_id=913478786]
 offset_left = 8.0
@@ -2895,3 +2938,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.36, 0.36, 0.36, 0.3137255)
+
+[node name="CutsceneCam" type="Camera3D" parent="." unique_id=1260546404]
+transform = Transform3D(0.70710677, -0.35355338, 0.6123725, 0, 0.8660254, 0.5, -0.7071068, -0.35355335, 0.61237246, 4, 4, 3)
+current = true
+fov = 80.0
+
+[connection signal="area_entered" from="interaction_zone" to="." method="_on_interaction_zone_area_entered"]

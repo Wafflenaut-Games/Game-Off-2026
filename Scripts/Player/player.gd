@@ -12,11 +12,15 @@ var mouse_sens = 0.6
 
 var walk_speed = 6.0
 
-var state = 0
+var state = 0 #0 is idle 1 is walking
 
 var jump_velocity = 9
 
 const GRAV = 28
+
+var started_cutscene = false
+var cutscening = true
+var stop_walking = false
 
 
 func _ready() -> void:
@@ -62,7 +66,7 @@ func _process(delta: float) -> void:
 		1: #run
 			$model/AnimationPlayer.play("Global/walk")
 	
-	if Global.sebboh_talk:
+	if Global.sebboh_talk and !cutscening:
 		$Sebboh.visible = true
 	else:
 		$Sebboh.visible = false
@@ -77,7 +81,47 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= GRAV * delta
 	
-	if !Global.dialoguing:
+	
+	#region Cutscene
+	
+	if Global.cutscene_done:
+		cutscening = false
+		$CutsceneSebboh.visible = false
+	
+	if !Global.first_spawn:
+		cutscening = false
+	
+	if !started_cutscene and Global.first_spawn:
+		$CutsceneCam.current = true
+		camera.current = false
+		started_cutscene = true
+		Dialogue.play("opening")
+		await get_tree().create_timer(3).timeout
+		Dialogue.play("opening")
+		await get_tree().create_timer(3).timeout
+		Dialogue.play("opening")
+	
+	if cutscening and Global.first_spawn:
+		if !stop_walking:
+			var input_dir := Vector2(0,-11)
+			var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+			if direction:
+				velocity.x = direction.x * walk_speed / 2
+				velocity.z = direction.z * walk_speed / 2
+				state = 1
+		else:
+			velocity.x = move_toward(velocity.x, 0, walk_speed)
+			velocity.z = move_toward(velocity.z, 0, walk_speed)
+			state = 0
+		
+	else:
+		$CutsceneCam.current = false
+		camera.current = true
+	
+	#endregion
+	
+	
+	if !Global.dialoguing and !cutscening:
 		# Handle jump.
 		if Input.is_action_just_pressed("jump") and is_on_floor():
 			velocity.y = jump_velocity
@@ -99,3 +143,18 @@ func _physics_process(delta: float) -> void:
 			neck.rotation.y = lerp(neck.rotation.y, 0.0, 10.0 * delta)
 		
 	move_and_slide()
+
+
+func _on_interaction_zone_area_entered(area: Area3D) -> void:
+	if area.name == "cutscene_stopper" and cutscening:
+		$CutsceneSebboh/AnimationPlayer.play("RESET")
+		Dialogue.play("opening")
+		stop_walking = true
+		await get_tree().create_timer(3).timeout
+		Dialogue.play("opening")
+		await get_tree().create_timer(3).timeout
+		Dialogue.play("opening")
+		await get_tree().create_timer(3).timeout
+		Dialogue.play("opening")
+		await get_tree().create_timer(4).timeout
+		Dialogue.play("opening")

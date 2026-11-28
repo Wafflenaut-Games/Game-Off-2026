@@ -18,6 +18,8 @@ var prev_cam_angley
 
 var objective = ""
 
+var cutscene_done = false
+
 
 func _process(delta: float) -> void:
 	match time:

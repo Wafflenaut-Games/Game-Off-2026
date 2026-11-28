@@ -74,6 +74,9 @@ func next_line():
 
 
 func finish():
+	if current_line == "opening":
+		Global.objective = "Talk to Construction Worker"
+		Global.cutscene_done = true
 	if current_line == "construction":
 		Global.objective = "Find Time Machine"
 	Global.dialoguing = false
