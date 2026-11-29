@@ -31,4 +31,6 @@ func _process(delta: float) -> void:
 			await get_tree().create_timer(4).timeout
 			$"Dialogue trigger".requirement = ""
 			$"Dialogue trigger".trigger()
+		if Global.points.has("kidleave"):
+			$"Dialogue trigger".queue_free()
 		

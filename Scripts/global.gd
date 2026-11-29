@@ -23,7 +23,7 @@ var faded = false
 
 var in_cutscene = false
 
-var points: Array = ["rocks"]
+var points: Array = []
 
 
 func _process(delta: float) -> void:
