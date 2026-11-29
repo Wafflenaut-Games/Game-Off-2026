@@ -1,6 +1,11 @@
 extends Node
 
 
+var achievment1 = false
+var achievment2 = false
+var achievment3 = false
+
+
 signal to_past
 signal to_present
 

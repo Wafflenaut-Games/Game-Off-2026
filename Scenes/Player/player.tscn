@@ -1033,6 +1033,7 @@ grow_vertical = 2
 color = Color(0.36, 0.36, 0.36, 0.39215687)
 
 [node name="Black" type="ColorRect" parent="UI" unique_id=1331325649]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 14.4

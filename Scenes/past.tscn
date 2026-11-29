@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" uid="uid://b3esj6f7x448c" path="res://Scenes/Props/kid.tscn" id="10_vqwvk"]
 [ext_resource type="PackedScene" uid="uid://bdcwv2vtma1wr" path="res://Scenes/Props/benchguy.tscn" id="11_g0bm5"]
 [ext_resource type="PackedScene" uid="uid://vp3ydjae8kph" path="res://Scenes/Props/mayor.tscn" id="16_w4ego"]
+[ext_resource type="Script" uid="uid://jcc5f46rym0c" path="res://Scripts/UI/achievement.gd" id="17_1xtw0"]
+[ext_resource type="FontFile" uid="uid://ma0ugury8ncw" path="res://Fonts/bytebounce.medium.ttf" id="18_202ki"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rlixt"]
 sky_top_color = Color(0.4229227, 0.76572925, 0.8838725, 1)
@@ -42,6 +44,78 @@ albedo_color = Color(0.12486667, 0.12486667, 0.12486666, 1)
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g0bm5"]
 radius = 2.0
 height = 4.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sxiw4"]
+size = Vector3(15, 15, 15)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xcc6d"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.36078432, 0.36078432, 0.36078432, 0.5882353)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="Animation" id="Animation_744go"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(575, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Panel:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(32, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_af7bu"]
+resource_name = "in"
+length = 5.0
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 1, 1, 0),
+"points": PackedFloat32Array(575, 0, 0, 0.083333336, -28, 407, 0, 0, 0, 0, 407, 0, 0, 0, 0, 575, -0.119702816, -177, 0.36666667, -192.5),
+"times": PackedFloat32Array(0, 0.5, 4.5, 5)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Panel:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 0, 0, 0),
+"points": PackedFloat32Array(32, 0, 0, 0.083333336, 0, 32, -0.050000004, 0, 0, 0, 32, -0.050000004, 0, 0, 0, 32, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5, 4.5, 5)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tg3p0"]
+_data = {
+&"RESET": SubResource("Animation_744go"),
+&"in": SubResource("Animation_af7bu")
+}
 
 [node name="Past" type="Node3D" unique_id=1663204126]
 
@@ -438,3 +512,61 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -14)
 
 [node name="Time machine" parent="." unique_id=1232269224 instance=ExtResource("6_u2nt4")]
 transform = Transform3D(-0.9659258, 0, -0.25881907, 0, 1, 0, 0.25881907, 0, -0.9659258, 21, 0.57478034, -17)
+
+[node name="achievement2" type="Area3D" parent="." unique_id=607448898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -6)
+script = ExtResource("17_1xtw0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="achievement2" unique_id=1788573657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.300003, 0.5, 3.9999995)
+shape = SubResource("BoxShape3D_sxiw4")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="achievement2" unique_id=1375017675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.300003, 0.5, -51)
+shape = SubResource("BoxShape3D_sxiw4")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="achievement2" unique_id=2048395997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.699997, 0.5, -51)
+shape = SubResource("BoxShape3D_sxiw4")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="achievement2" unique_id=1169528027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.7, 0.5, -51)
+shape = SubResource("BoxShape3D_sxiw4")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="achievement2" unique_id=76072295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.7, 0.5, 7)
+shape = SubResource("BoxShape3D_sxiw4")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="achievement2" unique_id=1196247432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.7, 0.5, 65)
+shape = SubResource("BoxShape3D_sxiw4")
+
+[node name="CollisionShape3D7" type="CollisionShape3D" parent="achievement2" unique_id=313092653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.699997, 0.5, 65)
+shape = SubResource("BoxShape3D_sxiw4")
+
+[node name="CollisionShape3D8" type="CollisionShape3D" parent="achievement2" unique_id=295533860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.300003, 0.5, 65)
+shape = SubResource("BoxShape3D_sxiw4")
+
+[node name="Panel" type="Panel" parent="achievement2" unique_id=1653613376]
+offset_left = 575.0
+offset_top = 32.0
+offset_right = 735.99976
+offset_bottom = 62.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_xcc6d")
+
+[node name="Label" type="Label" parent="achievement2/Panel" unique_id=871802283]
+layout_mode = 0
+offset_right = 161.0
+offset_bottom = 30.0
+theme_override_fonts/font = ExtResource("18_202ki")
+text = "Achievement Unlocked:
+Get Back To The Game"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="achievement2" unique_id=588914599]
+libraries/ = SubResource("AnimationLibrary_tg3p0")
+
+[connection signal="body_entered" from="achievement2" to="achievement2" method="_on_body_entered"]

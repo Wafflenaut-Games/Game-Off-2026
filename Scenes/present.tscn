@@ -17,6 +17,9 @@
 [ext_resource type="PackedScene" uid="uid://b2a3ubai8gtmg" path="res://Scenes/Props/rocks.tscn" id="10_a448p"]
 [ext_resource type="PackedScene" uid="uid://d1tdj4md5q37u" path="res://Scenes/Props/trash_can.tscn" id="11_up83u"]
 [ext_resource type="PackedScene" uid="uid://cs5kchwkl4wd" path="res://Scenes/Props/happy_meal.tscn" id="12_up83u"]
+[ext_resource type="Script" uid="uid://jcc5f46rym0c" path="res://Scripts/UI/achievement.gd" id="18_m15r6"]
+[ext_resource type="FontFile" uid="uid://ma0ugury8ncw" path="res://Fonts/bytebounce.medium.ttf" id="19_744go"]
+[ext_resource type="PackedScene" uid="uid://bcset6etyclyd" path="res://Scenes/Props/amogus.tscn" id="20_af7bu"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2fqgj"]
 sky_top_color = Color(0.4229227, 0.76572925, 0.8838725, 1)
@@ -86,6 +89,83 @@ data = PackedVector3Array(1, 1, -1, -1, 1, 1, -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2fqgj"]
 size = Vector3(1, 3, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_744go"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m15r6"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.36078432, 0.36078432, 0.36078432, 0.5882353)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="Animation" id="Animation_744go"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(576, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Panel:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(32, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_af7bu"]
+resource_name = "in"
+length = 5.0
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 1, 1, 0),
+"points": PackedFloat32Array(576, 0, 0, 0.083333336, -28, 407, 0, 0, 0, 0, 407, 0, 0, 0, 0, 576, -0.119702816, -177, 0.36666667, -192.5),
+"times": PackedFloat32Array(0, 0.5, 4.5, 5)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Panel:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 0, 0, 0),
+"points": PackedFloat32Array(32, 0, 0, 0.083333336, 0, 32, -0.050000004, 0, 0, 0, 32, -0.050000004, 0, 0, 0, 32, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5, 4.5, 5)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_oj1ln"]
+_data = {
+&"RESET": SubResource("Animation_744go"),
+&"in": SubResource("Animation_af7bu")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a448p"]
+size = Vector3(15, 15, 15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4gjug"]
+size = Vector3(2, 2, 2)
 
 [node name="Present" type="Node3D" unique_id=1663204126]
 
@@ -471,6 +551,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3999996, 0, -21)
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -53, 0, 22)
 
 [node name="shader" parent="." unique_id=420880872 instance=ExtResource("2_bo1nx")]
+visible = false
 
 [node name="Time machine" parent="." unique_id=1232269224 instance=ExtResource("6_21xkr")]
 transform = Transform3D(-0.9659258, 0, -0.25881907, 0, 1, 0, 0.25881907, 0, -0.9659258, 21, 0.57478034, -17)
@@ -481,3 +562,125 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 22)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cutscene_stopper" unique_id=1020530656]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_2fqgj")
+
+[node name="achievement" type="Area3D" parent="." unique_id=873464817]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 10, -6)
+script = ExtResource("18_m15r6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="achievement" unique_id=78315377]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 0.19999981, 1.1999998, 0.19999933)
+shape = SubResource("BoxShape3D_744go")
+
+[node name="Panel" type="Panel" parent="achievement" unique_id=2020264424]
+offset_left = 576.0
+offset_top = 32.0
+offset_right = 736.99994
+offset_bottom = 62.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_m15r6")
+
+[node name="Label" type="Label" parent="achievement/Panel" unique_id=1653331364]
+layout_mode = 0
+offset_left = 1.0
+offset_right = 162.0
+offset_bottom = 30.0
+theme_override_fonts/font = ExtResource("19_744go")
+text = "Achievement Unlocked:
+Too High?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="achievement" unique_id=430726988]
+libraries/ = SubResource("AnimationLibrary_oj1ln")
+
+[node name="achievement2" type="Area3D" parent="." unique_id=379254051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -6)
+script = ExtResource("18_m15r6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="achievement2" unique_id=207966487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.300003, 0.5, 3.9999995)
+shape = SubResource("BoxShape3D_a448p")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="achievement2" unique_id=1592454941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.300003, 0.5, -51)
+shape = SubResource("BoxShape3D_a448p")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="achievement2" unique_id=1128879975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.699997, 0.5, -51)
+shape = SubResource("BoxShape3D_a448p")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="achievement2" unique_id=2086120590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.7, 0.5, -51)
+shape = SubResource("BoxShape3D_a448p")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="achievement2" unique_id=244738094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.7, 0.5, 7)
+shape = SubResource("BoxShape3D_a448p")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="achievement2" unique_id=326256879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.7, 0.5, 65)
+shape = SubResource("BoxShape3D_a448p")
+
+[node name="CollisionShape3D7" type="CollisionShape3D" parent="achievement2" unique_id=1911839253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.699997, 0.5, 65)
+shape = SubResource("BoxShape3D_a448p")
+
+[node name="CollisionShape3D8" type="CollisionShape3D" parent="achievement2" unique_id=500895452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.300003, 0.5, 65)
+shape = SubResource("BoxShape3D_a448p")
+
+[node name="Panel" type="Panel" parent="achievement2" unique_id=1506389350]
+offset_left = 576.0
+offset_top = 32.0
+offset_right = 736.99976
+offset_bottom = 62.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_m15r6")
+
+[node name="Label" type="Label" parent="achievement2/Panel" unique_id=1277377716]
+layout_mode = 0
+offset_left = 1.0
+offset_right = 162.0
+offset_bottom = 30.0
+theme_override_fonts/font = ExtResource("19_744go")
+text = "Achievement Unlocked:
+Get Back To The Game"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="achievement2" unique_id=1770994820]
+libraries/ = SubResource("AnimationLibrary_oj1ln")
+
+[node name="amogus" parent="." unique_id=1231492976 instance=ExtResource("20_af7bu")]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -81, 0, -81)
+
+[node name="achievement3" type="Area3D" parent="amogus" unique_id=1873972100]
+script = ExtResource("18_m15r6")
+
+[node name="Panel" type="Panel" parent="amogus/achievement3" unique_id=1806865582]
+offset_left = 576.0
+offset_top = 32.0
+offset_right = 736.99976
+offset_bottom = 62.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_m15r6")
+
+[node name="Label" type="Label" parent="amogus/achievement3/Panel" unique_id=321399762]
+layout_mode = 0
+offset_left = 1.0
+offset_right = 162.0
+offset_bottom = 30.0
+theme_override_fonts/font = ExtResource("19_744go")
+text = "Achievement Unlocked:
+amogus"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="amogus/achievement3" unique_id=151880449]
+libraries/ = SubResource("AnimationLibrary_oj1ln")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="amogus/achievement3" unique_id=1287869201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.100000024, 0)
+shape = SubResource("BoxShape3D_4gjug")
+debug_color = Color(0, 0.5950001, 0.7, 0.8235294)
+
+[connection signal="body_entered" from="achievement" to="achievement" method="_on_body_entered"]
+[connection signal="body_entered" from="achievement2" to="achievement2" method="_on_body_entered"]
+[connection signal="body_entered" from="amogus/achievement3" to="amogus/achievement3" method="_on_body_entered"]

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bcset6etyclyd"]
+
+[ext_resource type="PackedScene" uid="uid://d33k7e87duapt" path="res://Models/amogus.glb" id="1_fslwr"]
+
+[node name="amogus" type="Node3D" unique_id=1231492976]
+
+[node name="amogus" parent="." unique_id=780830165 instance=ExtResource("1_fslwr")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0.3645275, 0)

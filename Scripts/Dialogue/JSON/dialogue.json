@@ -126,13 +126,11 @@
 		[ "Nivlac", [
 			"Same! Hey, now that the kid is gone, he can't call the Mayor old and bald!"
 		]],
-		[ "Sebboh", [
-			"You're right! Let's go back to the future and see if the park is back!"
-		]],
 	],
 	"mayor": [
 		[ "Mayor", [
-			"\"Mayor old and bald\"?"
+			"\"Mayor old and bald\"?",
+			"Did that kid just call me old and bald?"
 		]],
 	],
 }
