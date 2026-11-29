@@ -93,6 +93,17 @@ func finish():
 	if current_line == "kid2":
 		Global.objective = "Find Rocks"
 		Global.points.append("kid2")
+	if current_line == "rocks":
+		Global.objective = "Deliver Happy Meal to Kid"
+		Global.points.append("rocks")
+	if current_line == "kid3":
+		Global.objective = "Return to park"
+		Global.points.append("kid3")
+		Global.in_cutscene = true
+	if current_line == "kidleave":
+		Global.objective = "Return to park"
+		Global.points.append("kidleave")
+		Global.in_cutscene = false
 	
 	Global.dialoguing = false
 	in_dialogue = false

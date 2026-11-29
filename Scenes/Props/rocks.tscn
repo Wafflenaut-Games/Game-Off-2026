@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://b2a3ubai8gtmg"]
+
+[ext_resource type="Script" uid="uid://c64tu2ksmtrul" path="res://Scripts/Props/rocks.gd" id="1_8gcem"]
+[ext_resource type="PackedScene" uid="uid://fd43xs8mlovv" path="res://Models/rocks.glb" id="1_cf72l"]
+[ext_resource type="PackedScene" uid="uid://sk2md2aw7lrx" path="res://Scenes/Dialogue/dialogue_trigger.tscn" id="2_5el40"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4gjug"]
+radius = 3.0
+
+[node name="Rocks" type="Node3D" unique_id=1691210307]
+script = ExtResource("1_8gcem")
+
+[node name="rocks" parent="." unique_id=792327294 instance=ExtResource("1_cf72l")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="rocks2" parent="." unique_id=67194869 instance=ExtResource("1_cf72l")]
+transform = Transform3D(0.3863704, 0, -0.103527546, 0, 0.4, 0, 0.103527546, 0, 0.3863704, -0.99999994, 0, -0.3)
+
+[node name="rocks3" parent="." unique_id=745582323 instance=ExtResource("1_cf72l")]
+transform = Transform3D(-0.45867592, 0.09975868, 0.17223422, -0.0041784486, 0.42774364, -0.25887823, -0.19899489, -0.23892176, -0.39155772, 0.50000006, 0, -0.8)
+
+[node name="Dialogue trigger" parent="." unique_id=479584998 instance=ExtResource("2_5el40")]
+line = "rocks"
+requirement = "kid2"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dialogue trigger" unique_id=302515809]
+shape = SubResource("SphereShape3D_4gjug")

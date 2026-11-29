@@ -2,7 +2,16 @@
 
 [ext_resource type="PackedScene" uid="uid://mml0yl784odn" path="res://Models/trash.glb" id="1_tr2v6"]
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_4gjug"]
+height = 1.2
+
 [node name="Trash can" type="Node3D" unique_id=1694731525]
 
 [node name="trash" parent="." unique_id=1648067936 instance=ExtResource("1_tr2v6")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1977697386]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=868292434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("CylinderShape3D_4gjug")

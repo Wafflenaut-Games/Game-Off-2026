@@ -24,6 +24,8 @@ var stop_walking = false
 
 
 func _ready() -> void:
+	var screen_center := get_viewport().get_visible_rect().size / 2.0
+	get_viewport().warp_mouse(screen_center)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
 	if Global.prev_cam_anglex and Global.prev_cam_angley:
@@ -48,6 +50,13 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	
+	if Input.is_action_just_pressed("click"):
+		var screen_center := get_viewport().get_visible_rect().size / 2.0
+		get_viewport().warp_mouse(screen_center)
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if Input.is_action_just_pressed("esc"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	
 	if black.modulate.a > 0 and !Global.switching:
 		black.modulate.a -= 0.01
@@ -126,7 +135,7 @@ func _physics_process(delta: float) -> void:
 	#endregion
 	
 	
-	if !Global.dialoguing and !cutscening:
+	if !Global.dialoguing and !cutscening and !Global.in_cutscene:
 		# Handle jump.
 		if Input.is_action_just_pressed("jump") and is_on_floor():
 			velocity.y = jump_velocity

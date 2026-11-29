@@ -91,16 +91,43 @@
 			"Yep! Here you go."
 		]],
 		[ "Kid", [
-			"Hey! Are you tryna trick me or something? This is just an empty box!"
+			"Hey! Are you tryna trick me or something? This feels like an empty box!"
 		]],
 		[ "Nivlac", [
 			"Dang it, he's on to us."
 		]],
 		[ "Sebboh", [
-			"I know! If we fill it with rocks, it will feel empty."
+			"I know! If we fill it with rocks, it will feel full."
 		]],
 		[ "Nivlac", [
 			"Good idea!"
+		]],
+	],
+	"rocks": [
+		[ "Nivlac", [
+			"Alright, lets put these rocks in the happy meal box."
+		]],
+		[ "Sebboh", [
+			"Nice! this feels just like the real thing"
+		]],
+	],
+	"kid3": [
+		[ "Nivlac", [
+			"Okay kid, I got you a real happy meal this time."
+		]],
+		[ "Kid", [
+			"Gee, thanks! I'm gonna go home and eat it."
+		]],
+	],
+	"kidleave": [
+		[ "Sebboh", [
+			"I can't believe that actually worked."
+		]],
+		[ "Nivlac", [
+			"Same! Hey, now that the kid is gone, he can't call the Mayor old and bald!"
+		]],
+		[ "Sebboh", [
+			"You're right! Let's go back to the future and see if the park is back!"
 		]],
 	],
 }

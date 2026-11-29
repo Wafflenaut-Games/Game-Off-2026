@@ -962,6 +962,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.79999995, 0)
 
 [node name="campitch" type="Node3D" parent="neck/camyaw" unique_id=2071005214]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0)
 
 [node name="SpringArm3D" type="SpringArm3D" parent="neck/camyaw/campitch" unique_id=1862550768]
 spring_length = 3.5
@@ -3009,9 +3010,6 @@ transform = Transform3D(-0.6714512, -0.67674303, -2.0010809e-08, 2.8411291e-08, 
 libraries/Global = SubResource("AnimationLibrary_jmcll")
 autoplay = &"Global/idle"
 speed_scale = 3.0
-
-[node name="AnimationTree" type="AnimationTree" parent="model" unique_id=577944826]
-root_node = NodePath("../AnimationPlayer")
 
 [node name="Sebboh" parent="." unique_id=448121508 instance=ExtResource("4_ude3g")]
 transform = Transform3D(0.70710665, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.70710665, -1.5, 0.2563425, -0.9)

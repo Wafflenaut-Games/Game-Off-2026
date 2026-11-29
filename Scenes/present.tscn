@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://bi1ua5m021bwo" path="res://Scenes/Props/deciduous_tree.tscn" id="7_a448p"]
 [ext_resource type="PackedScene" uid="uid://dq17jj02whdje" path="res://Models/rock rubble.glb" id="9_vk8rp"]
 [ext_resource type="PackedScene" uid="uid://d1bqoe7q4vk88" path="res://Scenes/Props/bench.tscn" id="10_0bfrm"]
+[ext_resource type="PackedScene" uid="uid://b2a3ubai8gtmg" path="res://Scenes/Props/rocks.tscn" id="10_a448p"]
 [ext_resource type="PackedScene" uid="uid://d1tdj4md5q37u" path="res://Scenes/Props/trash_can.tscn" id="11_up83u"]
 [ext_resource type="PackedScene" uid="uid://cs5kchwkl4wd" path="res://Scenes/Props/happy_meal.tscn" id="12_up83u"]
 
@@ -416,6 +417,9 @@ transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 6, 0, -2)
 
 [node name="rock rubble2" parent="Park" unique_id=1830322427 instance=ExtResource("9_vk8rp")]
 transform = Transform3D(-3.934025e-08, 0, 0.9, 0, 0.9, 0, -0.9, 0, -3.934025e-08, -9, 0, -5)
+
+[node name="Rocks" parent="Park" unique_id=1691210307 instance=ExtResource("10_a448p")]
+transform = Transform3D(-0.51961523, 0, 0.3, 0, 0.59999996, 0, -0.3, 0, -0.51961523, 5.1000004, 0, 0)
 
 [node name="Decorations" type="Node3D" parent="." unique_id=712869188]
 

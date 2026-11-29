@@ -38,6 +38,10 @@ albedo_color = Color(0, 0.36511937, 0.11451622, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jjvhh"]
 albedo_color = Color(0.12486667, 0.12486667, 0.12486666, 1)
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g0bm5"]
+radius = 2.0
+height = 4.0
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_4gjug"]
 size = Vector3(2, 3, 4)
 
@@ -411,6 +415,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0, 19)
 [node name="Trash can2" parent="Decorations/trash" unique_id=638916341 instance=ExtResource("9_x5iec")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3999996, 0, -21)
 
+[node name="kidleave" parent="Decorations" unique_id=479584998 instance=ExtResource("4_o18ee")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6000004, 0.7, -18.7)
+line = "kidleave"
+requirement = "kid3"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Decorations/kidleave" unique_id=1694641716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5750001, 0)
+shape = SubResource("CapsuleShape3D_g0bm5")
+
 [node name="Kid" parent="Decorations" unique_id=1680737333 instance=ExtResource("10_vqwvk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6000004, 0.7, -18.7)
 
@@ -418,10 +431,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6000004, 0.7, -18.7)
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.2, 0.9000001, 18.5)
 
 [node name="Player" parent="." unique_id=1889466807 instance=ExtResource("2_ljibq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -14)
 
 [node name="shader" parent="." unique_id=420880872 instance=ExtResource("3_dkhl5")]
 
-[node name="Dialogue trigger" parent="." unique_id=479584998 instance=ExtResource("4_o18ee")]
+[node name="Dialogue trigger" parent="." unique_id=1028684981 instance=ExtResource("4_o18ee")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1, 0)
 line = "sebboh-1"
 

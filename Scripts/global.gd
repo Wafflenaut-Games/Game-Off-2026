@@ -21,7 +21,9 @@ var objective = ""
 var cutscene_done = false
 var faded = false
 
-var points: Array = []
+var in_cutscene = false
+
+var points: Array = ["rocks"]
 
 
 func _process(delta: float) -> void:

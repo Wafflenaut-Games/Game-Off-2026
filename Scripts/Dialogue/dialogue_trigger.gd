@@ -32,6 +32,16 @@ func _process(delta: float) -> void:
 		label.modulate.a = 0
 
 
+func trigger():
+	if requirement == "":
+		Global.dialoguing = true
+		Dialogue.play(line)
+	else:
+		if Global.points.has(requirement):
+			Global.dialoguing = true
+			Dialogue.play(line)
+
+
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("player"):
 		touching = true
