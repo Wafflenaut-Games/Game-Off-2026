@@ -398,7 +398,7 @@ shape = SubResource("ConcavePolygonShape3D_cdipk")
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -21, 0, 16)
 
 [node name="deciduoustree6" parent="Park/Trees" unique_id=1493979096 instance=ExtResource("7_a448p")]
-transform = Transform3D(-0.4170597, 0.06814857, 0.26723954, 0.06972611, 0.4948098, -0.017365037, -0.2668323, 0.02278263, -0.42223388, -0.7476015, -1.0789373, -19.89518)
+transform = Transform3D(-0.4170597, 0.06814857, 0.26723954, 0.06972611, 0.4948098, -0.017365037, -0.2668323, 0.02278263, -0.42223388, -0.7476015, -0.07893729, -19.89518)
 
 [node name="deciduoustree3" parent="Park/Trees" unique_id=1133482226 instance=ExtResource("7_a448p")]
 transform = Transform3D(-0.1423504, 0, -0.53125924, 0, 0.55, 0, 0.53125924, 0, -0.1423504, 18, 0, 17)
@@ -448,13 +448,13 @@ transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08
 
 [node name="trees" type="Node3D" parent="Decorations" unique_id=100923689]
 
-[node name="benches" type="Node3D" parent="Decorations" unique_id=305490288]
+[node name="benches" type="Node3D" parent="Decorations" unique_id=1106697940]
 
 [node name="Bench" parent="Decorations/benches" unique_id=389446288 instance=ExtResource("10_0bfrm")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8, 0, -18)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8, 0.2, -18)
 
-[node name="Bench2" parent="Decorations/benches" unique_id=1132319532 instance=ExtResource("10_0bfrm")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, 18)
+[node name="Bench2" parent="Decorations/benches" unique_id=832891274 instance=ExtResource("10_0bfrm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0.20000002, 18)
 
 [node name="trash" type="Node3D" parent="Decorations" unique_id=1805070241]
 

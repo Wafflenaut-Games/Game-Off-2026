@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://vp3ydjae8kph"]
+
+[ext_resource type="PackedScene" uid="uid://b402p6duuji0g" path="res://Models/mayor.glb" id="1_wxtqa"]
+
+[node name="Mayor" type="Node3D" unique_id=684395649]
+
+[node name="mayor" parent="." unique_id=1715902996 instance=ExtResource("1_wxtqa")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
