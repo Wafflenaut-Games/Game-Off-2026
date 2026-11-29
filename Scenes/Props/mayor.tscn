@@ -3,10 +3,47 @@
 [ext_resource type="Script" uid="uid://7d15hxxth1vc" path="res://Scripts/Props/mayor.gd" id="1_v6cm0"]
 [ext_resource type="PackedScene" uid="uid://b402p6duuji0g" path="res://Models/mayor.glb" id="1_wxtqa"]
 [ext_resource type="PackedScene" uid="uid://sk2md2aw7lrx" path="res://Scenes/Dialogue/dialogue_trigger.tscn" id="3_bt4uo"]
+[ext_resource type="FontFile" uid="uid://ma0ugury8ncw" path="res://Fonts/bytebounce.medium.ttf" id="4_n3q8q"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v6cm0"]
 radius = 0.4
 height = 3.1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n3q8q"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.08640001, 0.09576002, 0.18, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x5pot"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.08627451, 0.09411765, 0.18039216, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4x12b"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.12219114, 0.13202983, 0.23979783, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
 
 [node name="Mayor" type="Node3D" unique_id=684395649]
 script = ExtResource("1_v6cm0")
@@ -29,19 +66,54 @@ requirement = "kidleave"
 
 [node name="Control" type="Control" parent="." unique_id=310754295]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Black" type="ColorRect" parent="Control" unique_id=2101105244]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
-anchors_preset = -1
-anchor_right = 14.4
-anchor_bottom = 8.1
-offset_right = -0.00036621094
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0.065331444, 0.052968077, 0.052968353, 1)
-metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Control" unique_id=1615642920]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_n3q8q")
+theme_override_font_sizes/font_size = 96
+text = "THE END"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Control" unique_id=417132085]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.5
+offset_top = 88.5
+offset_right = 28.5
+offset_bottom = 119.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_n3q8q")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_n3q8q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_x5pot")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4x12b")
+text = "MENU"

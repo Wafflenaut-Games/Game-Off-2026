@@ -24,6 +24,8 @@ var faded = false
 var in_cutscene = false
 var mayor_cutscene = false
 
+var end_game = false
+
 var points: Array = []
 
 

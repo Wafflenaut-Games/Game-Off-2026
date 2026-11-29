@@ -21,3 +21,5 @@ func _process(delta: float) -> void:
 		fading = true
 	if fading:
 		$Control/Black.modulate.a += 0.01
+		$Control/Black.modulate.a += 0.01
+		$Control/Button.modulate.a += 0.01
