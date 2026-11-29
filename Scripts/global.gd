@@ -4,7 +4,7 @@ extends Node
 signal to_past
 signal to_present
 
-var time = "past"
+var time = "present"
 var switching = false
 var switch_ready = false
 
@@ -30,6 +30,9 @@ var points: Array = []
 
 
 func _process(delta: float) -> void:
+	if !get_tree().current_scene:
+		return
+	
 	match time:
 		"present":
 			if get_tree().current_scene.name == "Past":
