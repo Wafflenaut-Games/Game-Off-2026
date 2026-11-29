@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://d1tdj4md5q37u" path="res://Scenes/Props/trash_can.tscn" id="9_x5iec"]
 [ext_resource type="PackedScene" uid="uid://b3esj6f7x448c" path="res://Scenes/Props/kid.tscn" id="10_vqwvk"]
 [ext_resource type="PackedScene" uid="uid://bdcwv2vtma1wr" path="res://Scenes/Props/benchguy.tscn" id="11_g0bm5"]
+[ext_resource type="PackedScene" uid="uid://vp3ydjae8kph" path="res://Scenes/Props/mayor.tscn" id="16_w4ego"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rlixt"]
 sky_top_color = Color(0.4229227, 0.76572925, 0.8838725, 1)
@@ -55,6 +56,9 @@ transform = Transform3D(1, 0, 0, 0, 0.49999988, 0.8660255, 0, -0.8660255, 0.4999
 light_color = Color(1, 0.88, 0.52, 1)
 light_angular_distance = 4.0
 shadow_enabled = true
+
+[node name="Mayor" parent="." unique_id=684395649 instance=ExtResource("16_w4ego")]
+transform = Transform3D(-0.258819, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.258819, -19.5, 0, 3.1000001)
 
 [node name="Ground" type="Node3D" parent="." unique_id=19719789]
 

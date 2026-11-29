@@ -103,7 +103,7 @@ func finish():
 	if current_line == "kidleave":
 		Global.objective = "Return to park"
 		Global.points.append("kidleave")
-		Global.in_cutscene = false
+		Global.mayor_cutscene = true
 	
 	Global.dialoguing = false
 	in_dialogue = false

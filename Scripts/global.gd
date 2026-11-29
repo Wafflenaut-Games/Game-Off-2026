@@ -4,7 +4,7 @@ extends Node
 signal to_past
 signal to_present
 
-var time = "present"
+var time = "past"
 var switching = false
 var switch_ready = false
 
@@ -22,6 +22,7 @@ var cutscene_done = false
 var faded = false
 
 var in_cutscene = false
+var mayor_cutscene = false
 
 var points: Array = []
 

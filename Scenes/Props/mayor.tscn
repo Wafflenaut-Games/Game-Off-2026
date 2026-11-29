@@ -1,8 +1,47 @@
 [gd_scene format=3 uid="uid://vp3ydjae8kph"]
 
+[ext_resource type="Script" uid="uid://7d15hxxth1vc" path="res://Scripts/Props/mayor.gd" id="1_v6cm0"]
 [ext_resource type="PackedScene" uid="uid://b402p6duuji0g" path="res://Models/mayor.glb" id="1_wxtqa"]
+[ext_resource type="PackedScene" uid="uid://sk2md2aw7lrx" path="res://Scenes/Dialogue/dialogue_trigger.tscn" id="3_bt4uo"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v6cm0"]
+radius = 0.4
+height = 3.1
 
 [node name="Mayor" type="Node3D" unique_id=684395649]
+script = ExtResource("1_v6cm0")
 
 [node name="mayor" parent="." unique_id=1715902996 instance=ExtResource("1_wxtqa")]
-transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, -0.2, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2114202850]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=598501680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+shape = SubResource("CapsuleShape3D_v6cm0")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=611879023]
+transform = Transform3D(0.96592593, 0.06698733, -0.25, -7.450579e-09, 0.9659259, 0.25881913, 0.25881904, -0.25000012, 0.9330128, -0.6142318, 3, 1.9059753)
+
+[node name="Dialogue trigger" parent="." unique_id=479584998 instance=ExtResource("3_bt4uo")]
+line = "mayor"
+requirement = "kidleave"
+
+[node name="Control" type="Control" parent="." unique_id=310754295]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Black" type="ColorRect" parent="Control" unique_id=2101105244]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 14.4
+anchor_bottom = 8.1
+offset_right = -0.00036621094
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.065331444, 0.052968077, 0.052968353, 1)
+metadata/_edit_use_anchors_ = true

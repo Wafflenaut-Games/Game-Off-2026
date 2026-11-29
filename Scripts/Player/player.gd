@@ -79,6 +79,10 @@ func _process(delta: float) -> void:
 		$Sebboh.visible = true
 	else:
 		$Sebboh.visible = false
+	
+	if Global.mayor_cutscene and camera and $CutsceneCam:
+		camera.queue_free()
+		$CutsceneCam.queue_free()
 
 
 func _physics_process(delta: float) -> void:
@@ -129,8 +133,9 @@ func _physics_process(delta: float) -> void:
 			state = 0
 		
 	else:
-		$CutsceneCam.current = false
-		camera.current = true
+		if $CutsceneCam and camera:
+			$CutsceneCam.current = false
+			camera.current = true
 	
 	#endregion
 	
@@ -155,6 +160,10 @@ func _physics_process(delta: float) -> void:
 		if input_dir.length() > 0.0 or spring.spring_length <  0.6:
 			rotation.y = lerp_angle(rotation.y, neck.global_rotation.y, 10.0 * delta)
 			neck.rotation.y = lerp(neck.rotation.y, 0.0, 10.0 * delta)
+	elif !cutscening:
+		velocity.x = move_toward(velocity.x, 0, walk_speed)
+		velocity.z = move_toward(velocity.z, 0, walk_speed)
+		state = 0
 		
 	move_and_slide()
 

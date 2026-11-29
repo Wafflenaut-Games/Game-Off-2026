@@ -130,4 +130,9 @@
 			"You're right! Let's go back to the future and see if the park is back!"
 		]],
 	],
+	"mayor": [
+		[ "Mayor", [
+			"\"Mayor old and bald\"?"
+		]],
+	],
 }
