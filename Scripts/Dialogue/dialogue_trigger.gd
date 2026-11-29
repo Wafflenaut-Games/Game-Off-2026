@@ -11,7 +11,7 @@ var player
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("interact") and touching:
+	if Input.is_action_just_pressed("interact") and touching and !Global.points.has("kidleave"):
 		if requirement == "":
 			Global.dialoguing = true
 			Dialogue.play(line)

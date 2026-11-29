@@ -58,10 +58,11 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("esc"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	
-	if black.modulate.a > 0 and !Global.switching:
-		black.modulate.a -= 0.01
+	if black:
+		if black.modulate.a > 0 and !Global.switching:
+			black.modulate.a -= 0.01
 	
-	if Global.switching:
+	if Global.switching and black:
 		if black.modulate.a < 1:
 			black.modulate.a += 0.01
 		else:
@@ -83,6 +84,7 @@ func _process(delta: float) -> void:
 	if Global.mayor_cutscene and camera and $CutsceneCam:
 		camera.queue_free()
 		$CutsceneCam.queue_free()
+		$UI.queue_free()
 
 
 func _physics_process(delta: float) -> void:
@@ -98,7 +100,7 @@ func _physics_process(delta: float) -> void:
 	#region Cutscene
 	
 	if Global.cutscene_done and cutscening:
-		if !Global.faded:
+		if !Global.faded and black:
 			$AnimationPlayer.play("fade")
 			Global.faded = true
 		await get_tree().create_timer(1).timeout

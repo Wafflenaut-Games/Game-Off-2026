@@ -17,6 +17,7 @@ func _process(delta: float) -> void:
 		$Camera3D.current = true
 		$"Dialogue trigger".trigger()
 		await get_tree().create_timer(3).timeout
+		$"Dialogue trigger".trigger()
 		fading = true
 	if fading:
 		$Control/Black.modulate.a += 0.01

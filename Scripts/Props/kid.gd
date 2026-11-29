@@ -27,11 +27,12 @@ func _process(delta: float) -> void:
 			if !kidleft:
 				$AnimationPlayer.play("leave")
 				kidleft = true
-			if !started_kidleavedia:
+			if !started_kidleavedia and $"Dialogue trigger":
 				started_kidleavedia = true
 				await get_tree().create_timer(4).timeout
-				$"Dialogue trigger".requirement = ""
-				$"Dialogue trigger".trigger()
-			if Global.points.has("kidleave"):
+				if $"Dialogue trigger":
+					$"Dialogue trigger".requirement = ""
+					$"Dialogue trigger".trigger()
+			if Global.points.has("kidleave") and $"Dialogue trigger":
 				$"Dialogue trigger".queue_free()
 		
