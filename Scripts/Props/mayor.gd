@@ -27,3 +27,20 @@ func _process(delta: float) -> void:
 		$Control/Label.modulate.a += 0.01
 		$Control/Black.modulate.a += 0.01
 		$Control/Button.modulate.a += 0.01
+
+
+func _on_button_pressed() -> void:
+	Global.time = "present"
+	Global.switching = false
+	Global.switch_ready = false
+	Global.dialoguing = false
+	Global.sebboh_talk = false
+	Global.first_spawn = true
+	Global.objective = ""
+	Global.cutscene_done = false
+	Global.faded = false
+	Global.in_cutscene = false
+	Global.mayor_cutscene = false
+	Global.end_game = false
+	Global.points = []
+	get_tree().change_scene_to_file("res://Scenes/UI/main_menu.tscn")

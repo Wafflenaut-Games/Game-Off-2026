@@ -1,24 +1,26 @@
 [gd_scene format=3 uid="uid://bf3020hhchvxj"]
 
-[ext_resource type="Shader" uid="uid://dh25jhdua5np" path="res://Scenes/Shaders/spatialquant.gdshader" id="1_kn57g"]
+[ext_resource type="Texture2D" uid="uid://cqi00ov00nvhs" path="res://Sprites/nivlacettellap.png" id="2_3vor0"]
+[ext_resource type="Shader" uid="uid://ctca1yw36qtj6" path="res://Scenes/Shaders/canvasquant.gdshader" id="3_7xg3l"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_bkbk4"]
-render_priority = 0
-shader = ExtResource("1_kn57g")
-shader_parameter/TwixelAngle = 45.0
-shader_parameter/PixelSize = 1.0
-shader_parameter/FogColor = Color(0, 0, 0, 1)
-shader_parameter/FogStart = 25.0
-shader_parameter/FogEnd = 300.0
-shader_parameter/Quantize = false
-
-[sub_resource type="QuadMesh" id="QuadMesh_bkbk4"]
-material = SubResource("ShaderMaterial_bkbk4")
-flip_faces = true
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3vor0"]
+shader = ExtResource("3_7xg3l")
+shader_parameter/shader_enabled = true
+shader_parameter/palette = ExtResource("2_3vor0")
+shader_parameter/dithering = true
+shader_parameter/dithering_size = 1
+shader_parameter/resolution_scale = 1
+shader_parameter/quantization_level = 16
 
 [node name="shader" type="Node3D" unique_id=420880872]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1023506487]
-cast_shadow = 0
-extra_cull_margin = 16384.0
-mesh = SubResource("QuadMesh_bkbk4")
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=195190492]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=2115882238]
+material = SubResource("ShaderMaterial_3vor0")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

@@ -118,3 +118,5 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_n3q8q")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_x5pot")
 theme_override_styles/hover = SubResource("StyleBoxFlat_4x12b")
 text = "MENU"
+
+[connection signal="pressed" from="Control/Button" to="." method="_on_button_pressed"]

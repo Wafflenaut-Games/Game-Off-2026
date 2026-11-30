@@ -2,8 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://dk5ttpoddi566" path="res://Scenes/Houses/house_1_mirror.tscn" id="1_i2sxu"]
 [ext_resource type="PackedScene" uid="uid://cot2moxrkni2b" path="res://Scenes/Structures/park.tscn" id="1_q5mwd"]
+[ext_resource type="Texture2D" uid="uid://bryp6srm42pej" path="res://Sprites/textures/road.png" id="2_202ki"]
 [ext_resource type="PackedScene" uid="uid://djfs10dko76k8" path="res://Scenes/Houses/house_1.tscn" id="2_dkhl5"]
 [ext_resource type="PackedScene" uid="uid://cnnhv4q44oebi" path="res://Scenes/Player/Player.tscn" id="2_ljibq"]
+[ext_resource type="Texture2D" uid="uid://hlgyirmylmra" path="res://Sprites/textures/grasstile.png" id="2_sxiw4"]
 [ext_resource type="PackedScene" uid="uid://bf3020hhchvxj" path="res://Scenes/Shaders/shader.tscn" id="3_dkhl5"]
 [ext_resource type="PackedScene" uid="uid://xflc44cy41c5" path="res://Scenes/Houses/house_2.tscn" id="3_o18ee"]
 [ext_resource type="PackedScene" uid="uid://sk2md2aw7lrx" path="res://Scenes/Dialogue/dialogue_trigger.tscn" id="4_o18ee"]
@@ -36,14 +38,23 @@ fog_density = 0.002
 fog_sky_affect = 0.2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8gbba"]
-albedo_color = Color(0, 0.36511937, 0.11451622, 1)
+albedo_texture = ExtResource("2_sxiw4")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+texture_filter = 0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jjvhh"]
-albedo_color = Color(0.12486667, 0.12486667, 0.12486666, 1)
+albedo_texture = ExtResource("2_202ki")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+texture_filter = 0
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g0bm5"]
 radius = 2.0
 height = 4.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xcc6d"]
+size = Vector3(192, 32, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sxiw4"]
 size = Vector3(15, 15, 15)
@@ -70,7 +81,7 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(575, -0.25, 0, 0.25, 0),
+"points": PackedFloat32Array(576, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
 tracks/1/type = "bezier"
@@ -96,7 +107,7 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "handle_modes": PackedInt32Array(2, 1, 1, 0),
-"points": PackedFloat32Array(575, 0, 0, 0.083333336, -28, 407, 0, 0, 0, 0, 407, 0, 0, 0, 0, 575, -0.119702816, -177, 0.36666667, -192.5),
+"points": PackedFloat32Array(576, 0, 0, 0.083333336, -28, 407, 0, 0, 0, 0, 407, 0, 0, 0, 0, 576, -0.119702816, -177, 0.36666667, -192.5),
 "times": PackedFloat32Array(0, 0.5, 4.5, 5)
 }
 tracks/1/type = "bezier"
@@ -188,7 +199,7 @@ size = Vector3(48, 1, 48)
 material = SubResource("StandardMaterial3D_8gbba")
 
 [node name="Road1" type="CSGBox3D" parent="Ground" unique_id=1857908265]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, -0.6, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, -0.61, 0)
 use_collision = true
 size = Vector3(10, 1, 164)
 material = SubResource("StandardMaterial3D_jjvhh")
@@ -206,7 +217,7 @@ size = Vector3(10, 1, 164)
 material = SubResource("StandardMaterial3D_jjvhh")
 
 [node name="Road2" type="CSGBox3D" parent="Ground" unique_id=1250390492]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -0.6, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -0.61, 0)
 use_collision = true
 size = Vector3(10, 1, 164)
 material = SubResource("StandardMaterial3D_jjvhh")
@@ -505,6 +516,26 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6000004, 0.7, -18.7)
 [node name="Benchguy" parent="Decorations" unique_id=1153509191 instance=ExtResource("11_g0bm5")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.2, 0.9000001, 18.5)
 
+[node name="barrier" type="Node3D" parent="." unique_id=1236542822]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="barrier" unique_id=1302792114]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="barrier/StaticBody3D" unique_id=436097402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13, -92)
+shape = SubResource("BoxShape3D_xcc6d")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="barrier/StaticBody3D" unique_id=663023063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13, 92)
+shape = SubResource("BoxShape3D_xcc6d")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="barrier/StaticBody3D" unique_id=1722525380]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 92, 13, 4.0214477e-06)
+shape = SubResource("BoxShape3D_xcc6d")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="barrier/StaticBody3D" unique_id=1181540409]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -92, 13, -4.0214477e-06)
+shape = SubResource("BoxShape3D_xcc6d")
+
 [node name="Player" parent="." unique_id=1889466807 instance=ExtResource("2_ljibq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -14)
 
@@ -550,9 +581,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.300003, 0.5, 65)
 shape = SubResource("BoxShape3D_sxiw4")
 
 [node name="Panel" type="Panel" parent="achievement2" unique_id=1653613376]
-offset_left = 575.0
+offset_left = 576.0
 offset_top = 32.0
-offset_right = 735.99976
+offset_right = 736.99976
 offset_bottom = 62.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_xcc6d")
 
