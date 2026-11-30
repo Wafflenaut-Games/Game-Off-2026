@@ -585,7 +585,7 @@ offset_right = 162.0
 offset_bottom = 30.0
 theme_override_fonts/font = ExtResource("19_744go")
 text = "Achievement Unlocked:
-Too High?"
+How did we get here?"
 horizontal_alignment = 1
 vertical_alignment = 1
 

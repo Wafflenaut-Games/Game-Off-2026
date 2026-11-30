@@ -22,6 +22,8 @@ func _process(delta: float) -> void:
 		$"Dialogue trigger".trigger()
 		fading = true
 	if fading:
-		$Control/Black.modulate.a += 0.01
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		Global.end_game = true
+		$Control/Label.modulate.a += 0.01
 		$Control/Black.modulate.a += 0.01
 		$Control/Button.modulate.a += 0.01

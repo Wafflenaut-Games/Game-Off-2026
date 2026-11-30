@@ -52,6 +52,7 @@ func load_scene_text():
 
 
 func show_text():
+	$Panel.visible = visible
 	var speaker = selected_text[speaker_index]
 	
 	name_label.text = speaker[0]
@@ -74,6 +75,7 @@ func next_line():
 
 
 func finish():
+	$Panel.visible = false
 	if current_line == "opening":
 		Global.objective = "Talk to Construction Worker"
 		Global.cutscene_done = true

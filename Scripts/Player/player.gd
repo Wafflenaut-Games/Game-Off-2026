@@ -51,7 +51,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	
-	if Input.is_action_just_pressed("click"):
+	if Input.is_action_just_pressed("click") and !Global.end_game:
 		var screen_center := get_viewport().get_visible_rect().size / 2.0
 		get_viewport().warp_mouse(screen_center)
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
