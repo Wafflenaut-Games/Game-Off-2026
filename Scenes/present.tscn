@@ -433,7 +433,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 34, 
 shape = SubResource("BoxShape3D_rb4kx")
 
 [node name="Player" parent="." unique_id=1889466807 instance=ExtResource("1_jjgbg")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -53, 0, 22)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -53, 0.1, 22)
 
 [node name="shader" parent="." unique_id=420880872 instance=ExtResource("2_bo1nx")]
 visible = false
