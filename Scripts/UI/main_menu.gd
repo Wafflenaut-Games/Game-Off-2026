@@ -15,6 +15,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if fade:
 		$UI/Black.modulate.a += 0.015
+		$Music.volume_db -= 0.3
 	
 	if $UI/Black.modulate.a > 1.5:
 		get_tree().change_scene_to_packed(game_scene)

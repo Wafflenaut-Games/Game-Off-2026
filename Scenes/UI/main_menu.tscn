@@ -35,10 +35,12 @@
 [ext_resource type="PackedScene" uid="uid://vp3ydjae8kph" path="res://Scenes/Props/mayor.tscn" id="30_keyrt"]
 [ext_resource type="PackedScene" uid="uid://bfpo5jtmm6l62" path="res://Scenes/Props/construction_guy.tscn" id="31_0hhrj"]
 [ext_resource type="FontFile" uid="uid://ma0ugury8ncw" path="res://Fonts/bytebounce.medium.ttf" id="32_1abay"]
+[ext_resource type="AudioStream" uid="uid://e1op6tqwctsj" path="res://Audio/Music/NaS Title Screen.wav" id="36_vsemv"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rlixt"]
 sky_top_color = Color(0.4229227, 0.76572925, 0.8838725, 1)
 sky_horizon_color = Color(0.5337138, 0.59545445, 0.8570178, 1)
+sky_energy_multiplier = 1.5
 ground_bottom_color = Color(0.5292294, 0.54733264, 0.8501173, 1)
 ground_horizon_color = Color(0.53333336, 0.59607846, 0.85882354, 1)
 
@@ -1883,20 +1885,8 @@ use_collision = true
 size = Vector3(48, 1, 48)
 material = SubResource("StandardMaterial3D_8gbba")
 
-[node name="Block1" type="CSGBox3D" parent="Past/Ground" unique_id=529099929]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.985497, -0.5, 0.0006942749)
-use_collision = true
-size = Vector3(48, 1, 48)
-material = SubResource("StandardMaterial3D_8gbba")
-
 [node name="Block2" type="CSGBox3D" parent="Past/Ground" unique_id=682893884]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.014503, -0.5, 0.0006942749)
-use_collision = true
-size = Vector3(48, 1, 48)
-material = SubResource("StandardMaterial3D_8gbba")
-
-[node name="Block3" type="CSGBox3D" parent="Past/Ground" unique_id=1461087361]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.014503479, -0.5, 58.000694)
 use_collision = true
 size = Vector3(48, 1, 48)
 material = SubResource("StandardMaterial3D_8gbba")
@@ -1913,32 +1903,8 @@ use_collision = true
 size = Vector3(48, 1, 48)
 material = SubResource("StandardMaterial3D_8gbba")
 
-[node name="Block6" type="CSGBox3D" parent="Past/Ground" unique_id=423645277]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.985497, -0.5, -57.999306)
-use_collision = true
-size = Vector3(48, 1, 48)
-material = SubResource("StandardMaterial3D_8gbba")
-
-[node name="Block7" type="CSGBox3D" parent="Past/Ground" unique_id=1275120428]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.985497, -0.5, 58.000694)
-use_collision = true
-size = Vector3(48, 1, 48)
-material = SubResource("StandardMaterial3D_8gbba")
-
-[node name="Block8" type="CSGBox3D" parent="Past/Ground" unique_id=278583346]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.014503, -0.5, 58.000694)
-use_collision = true
-size = Vector3(48, 1, 48)
-material = SubResource("StandardMaterial3D_8gbba")
-
 [node name="Road1" type="CSGBox3D" parent="Past/Ground" unique_id=1857908265]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, -0.6, 0)
-use_collision = true
-size = Vector3(10, 1, 164)
-material = SubResource("StandardMaterial3D_jjvhh")
-
-[node name="Road5" type="CSGBox3D" parent="Past/Ground" unique_id=1610591580]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87, -0.6, 0)
 use_collision = true
 size = Vector3(10, 1, 164)
 material = SubResource("StandardMaterial3D_jjvhh")
@@ -1961,20 +1927,14 @@ use_collision = true
 size = Vector3(10, 1, 164)
 material = SubResource("StandardMaterial3D_jjvhh")
 
-[node name="Road7" type="CSGBox3D" parent="Past/Ground" unique_id=1326809992]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.6, -87)
-use_collision = true
-size = Vector3(10, 1, 184)
-material = SubResource("StandardMaterial3D_jjvhh")
-
 [node name="Road4" type="CSGBox3D" parent="Past/Ground" unique_id=1889215369]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.6, 29)
 use_collision = true
 size = Vector3(10, 1, 164)
 material = SubResource("StandardMaterial3D_jjvhh")
 
-[node name="Road8" type="CSGBox3D" parent="Past/Ground" unique_id=797366644]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.6, 87)
+[node name="Road7" type="CSGBox3D" parent="Past/Ground" unique_id=1326809992]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.6, -87)
 use_collision = true
 size = Vector3(10, 1, 184)
 material = SubResource("StandardMaterial3D_jjvhh")
@@ -1983,65 +1943,11 @@ material = SubResource("StandardMaterial3D_jjvhh")
 
 [node name="block1" type="Node3D" parent="Past/Houses" unique_id=2147375943]
 
-[node name="house1mirror" parent="Past/Houses/block1" unique_id=1580593898 instance=ExtResource("1_xp0kt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, -7)
-
-[node name="house1" parent="Past/Houses/block1" unique_id=1447159000 instance=ExtResource("2_1yfdm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, 7)
-
-[node name="house1mirror2" parent="Past/Houses/block1" unique_id=1334275614 instance=ExtResource("1_xp0kt")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, 7)
-
-[node name="house4" parent="Past/Houses/block1" unique_id=983699549 instance=ExtResource("2_1yfdm")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, -7)
-
-[node name="house2" parent="Past/Houses/block1" unique_id=143321272 instance=ExtResource("3_3h8o7")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -58, 0, 15)
-
-[node name="house3" parent="Past/Houses/block1" unique_id=685919223 instance=ExtResource("3_3h8o7")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -58, 0, -15)
-
 [node name="block2" type="Node3D" parent="Past/Houses" unique_id=764506314]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 58)
 
-[node name="house1mirror" parent="Past/Houses/block2" unique_id=2040909614 instance=ExtResource("1_xp0kt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, -7)
-
-[node name="house1" parent="Past/Houses/block2" unique_id=766484814 instance=ExtResource("2_1yfdm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, 7)
-
-[node name="house1mirror2" parent="Past/Houses/block2" unique_id=1633953424 instance=ExtResource("1_xp0kt")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, 7)
-
-[node name="house4" parent="Past/Houses/block2" unique_id=346145261 instance=ExtResource("2_1yfdm")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, -7)
-
-[node name="house2" parent="Past/Houses/block2" unique_id=220335989 instance=ExtResource("3_3h8o7")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -58, 0, 15)
-
-[node name="house3" parent="Past/Houses/block2" unique_id=1751296024 instance=ExtResource("3_3h8o7")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -58, 0, -15)
-
 [node name="block3" type="Node3D" parent="Past/Houses" unique_id=2119676921]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 116, 0, 58)
-
-[node name="house1mirror" parent="Past/Houses/block3" unique_id=1939925191 instance=ExtResource("1_xp0kt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, -7)
-
-[node name="house1" parent="Past/Houses/block3" unique_id=604412105 instance=ExtResource("2_1yfdm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, 7)
-
-[node name="house1mirror2" parent="Past/Houses/block3" unique_id=962889459 instance=ExtResource("1_xp0kt")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, 7)
-
-[node name="house4" parent="Past/Houses/block3" unique_id=672250144 instance=ExtResource("2_1yfdm")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, -7)
-
-[node name="house2" parent="Past/Houses/block3" unique_id=1908496076 instance=ExtResource("3_3h8o7")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -58, 0, 15)
-
-[node name="house3" parent="Past/Houses/block3" unique_id=1986476916 instance=ExtResource("3_3h8o7")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -58, 0, -15)
 
 [node name="block4" type="Node3D" parent="Past/Houses" unique_id=1774689084]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 116, 0, 0)
@@ -2088,24 +1994,6 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -58,
 [node name="block6" type="Node3D" parent="Past/Houses" unique_id=1752419103]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -58)
 
-[node name="house1mirror" parent="Past/Houses/block6" unique_id=1517879802 instance=ExtResource("1_xp0kt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, -7)
-
-[node name="house1" parent="Past/Houses/block6" unique_id=1434639060 instance=ExtResource("2_1yfdm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, 7)
-
-[node name="house1mirror2" parent="Past/Houses/block6" unique_id=353494286 instance=ExtResource("1_xp0kt")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, 7)
-
-[node name="house4" parent="Past/Houses/block6" unique_id=1800324412 instance=ExtResource("2_1yfdm")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, -7)
-
-[node name="house2" parent="Past/Houses/block6" unique_id=1967298968 instance=ExtResource("3_3h8o7")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -58, 0, 15)
-
-[node name="house3" parent="Past/Houses/block6" unique_id=1724253720 instance=ExtResource("3_3h8o7")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -58, 0, -15)
-
 [node name="block7" type="Node3D" parent="Past/Houses" unique_id=970042728]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -116)
 
@@ -2129,24 +2017,6 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -58,
 
 [node name="block8" type="Node3D" parent="Past/Houses" unique_id=1502004336]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
-
-[node name="house1mirror" parent="Past/Houses/block8" unique_id=84213784 instance=ExtResource("1_xp0kt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, -7)
-
-[node name="house1" parent="Past/Houses/block8" unique_id=1107312808 instance=ExtResource("2_1yfdm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, -0.1, 7)
-
-[node name="house1mirror2" parent="Past/Houses/block8" unique_id=229192136 instance=ExtResource("1_xp0kt")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, 7)
-
-[node name="house4" parent="Past/Houses/block8" unique_id=507925947 instance=ExtResource("2_1yfdm")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -74, -0.1, -7)
-
-[node name="house2" parent="Past/Houses/block8" unique_id=135325882 instance=ExtResource("3_3h8o7")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -58, 0, 15)
-
-[node name="house3" parent="Past/Houses/block8" unique_id=1130110163 instance=ExtResource("3_3h8o7")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -58, 0, -15)
 
 [node name="Park" type="Node3D" parent="Past" unique_id=524998926]
 
@@ -2295,20 +2165,8 @@ transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08
 [node name="fence2" parent="Past/Decorations/fences" unique_id=2078305679 instance=ExtResource("5_46hhv")]
 transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, -17.3, 0, -67)
 
-[node name="fence3" parent="Past/Decorations/fences" unique_id=1608888761 instance=ExtResource("5_46hhv")]
-transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, 17.7, 0, 67)
-
-[node name="fence5" parent="Past/Decorations/fences" unique_id=640858125 instance=ExtResource("5_46hhv")]
-transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, 41.7, 0, 58)
-
-[node name="fence6" parent="Past/Decorations/fences" unique_id=1672271671 instance=ExtResource("5_46hhv")]
-transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, 78.7, 0, 58)
-
 [node name="fence7" parent="Past/Decorations/fences" unique_id=1572141971 instance=ExtResource("5_46hhv")]
 transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, 69.7, 0, 0)
-
-[node name="fence4" parent="Past/Decorations/fences" unique_id=246145832 instance=ExtResource("5_46hhv")]
-transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, 12.700001, 0, 49)
 
 [node name="trees" type="Node3D" parent="Past/Decorations" unique_id=32814089]
 
@@ -4480,7 +4338,8 @@ mouse_filter = 2
 color = Color(0.065331444, 0.052968077, 0.052968353, 1)
 metadata/_edit_use_anchors_ = true
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=54254142]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=54254142]
+stream = ExtResource("36_vsemv")
 autoplay = true
 
 [connection signal="area_entered" from="Past/Player/interaction_zone" to="Past/Player" method="_on_interaction_zone_area_entered"]

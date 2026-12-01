@@ -8,6 +8,7 @@
 [ext_resource type="Shader" uid="uid://bd3fio0l4c1in" path="res://Scenes/Shaders/vignette.gdshader" id="5_fk5o5"]
 [ext_resource type="FontFile" uid="uid://ma0ugury8ncw" path="res://Fonts/bytebounce.medium.ttf" id="5_jmcll"]
 [ext_resource type="Script" uid="uid://cp5xvne1c0f5t" path="res://Scripts/UI/goal.gd" id="6_4wape"]
+[ext_resource type="AudioStream" uid="uid://d35hgrsarqsyd" path="res://Audio/Music/NaS Cutscene.wav" id="9_825xp"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7pt4t"]
 radius = 0.4
@@ -3049,5 +3050,9 @@ fov = 80.0
 libraries/ = SubResource("AnimationLibrary_825xp")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1664939194]
+
+[node name="Cutscene" type="AudioStreamPlayer" parent="." unique_id=939584867]
+stream = ExtResource("9_825xp")
+autoplay = true
 
 [connection signal="area_entered" from="interaction_zone" to="." method="_on_interaction_zone_area_entered"]

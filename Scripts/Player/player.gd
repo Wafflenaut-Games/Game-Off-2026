@@ -36,6 +36,7 @@ func _ready() -> void:
 		time_machine = get_parent().find_child("Time machine")
 	
 	if !Global.first_spawn:
+		$Cutscene.playing = false
 		global_position.x = time_machine.global_position.x
 		global_position.z = time_machine.global_position.z
 
@@ -84,6 +85,8 @@ func _process(delta: float) -> void:
 		camera.queue_free()
 		$CutsceneCam.queue_free()
 		$UI.queue_free()
+	
+	music()
 
 
 func _physics_process(delta: float) -> void:
@@ -182,3 +185,7 @@ func _on_interaction_zone_area_entered(area: Area3D) -> void:
 		Dialogue.play("opening")
 		await get_tree().create_timer(4).timeout
 		Dialogue.play("opening")
+
+
+func music():
+	pass
