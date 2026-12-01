@@ -8,26 +8,15 @@
 [ext_resource type="Texture2D" uid="uid://bryp6srm42pej" path="res://Sprites/textures/road.png" id="3_vsemv"]
 [ext_resource type="PackedScene" uid="uid://c8fwp7ujsck06" path="res://Models/swingset.glb" id="4_wm46x"]
 [ext_resource type="Texture2D" uid="uid://bvjomr38gtsgy" path="res://Models/mulch_ps1 path.png" id="5_go30u"]
-[ext_resource type="Texture2D" uid="uid://dglyxpl44nj0d" path="res://Models/park_0.png" id="6_dji77"]
 [ext_resource type="PackedScene" uid="uid://beokayqhyvx7p" path="res://Scenes/Props/tree.tscn" id="6_oslnl"]
-[ext_resource type="Texture2D" uid="uid://cq62w2ke50kv7" path="res://Models/park_1.png" id="7_keyrt"]
 [ext_resource type="PackedScene" uid="uid://bi1ua5m021bwo" path="res://Scenes/Props/deciduous_tree.tscn" id="7_tr32r"]
-[ext_resource type="Texture2D" uid="uid://ck8rpu6qxbcx4" path="res://Models/park_5.png" id="8_0hhrj"]
 [ext_resource type="PackedScene" uid="uid://d1bqoe7q4vk88" path="res://Scenes/Props/bench.tscn" id="8_hbsmt"]
 [ext_resource type="PackedScene" uid="uid://d1tdj4md5q37u" path="res://Scenes/Props/trash_can.tscn" id="9_0gipi"]
-[ext_resource type="Texture2D" uid="uid://dg6rva4trjvih" path="res://Models/park_6.png" id="9_1abay"]
 [ext_resource type="PackedScene" uid="uid://sk2md2aw7lrx" path="res://Scenes/Dialogue/dialogue_trigger.tscn" id="10_ayn3n"]
-[ext_resource type="Texture2D" uid="uid://dfw3ck4hpsado" path="res://Models/park_7.png" id="10_b5l24"]
-[ext_resource type="Texture2D" uid="uid://cy3lp2gaiesjr" path="res://Models/park_2.png" id="11_fumqw"]
 [ext_resource type="PackedScene" uid="uid://b3esj6f7x448c" path="res://Scenes/Props/kid.tscn" id="11_py2ge"]
-[ext_resource type="Texture2D" uid="uid://dbytjqdg6bkk8" path="res://Models/park_3.png" id="12_aj0e2"]
 [ext_resource type="PackedScene" uid="uid://bdcwv2vtma1wr" path="res://Scenes/Props/benchguy.tscn" id="12_ifxty"]
-[ext_resource type="Texture2D" uid="uid://bsy1agim12fh7" path="res://Models/park_4.png" id="13_vsemv"]
 [ext_resource type="PackedScene" uid="uid://bf3020hhchvxj" path="res://Scenes/Shaders/shader.tscn" id="14_go30u"]
-[ext_resource type="Texture2D" uid="uid://bgm24ryjjbg4c" path="res://Models/park_8.png" id="14_wbel3"]
-[ext_resource type="Texture2D" uid="uid://ccsn80uoqse56" path="res://Models/park_9.png" id="15_3ego4"]
 [ext_resource type="PackedScene" uid="uid://cycuq5htvpvmq" path="res://Scenes/Props/time_machine.tscn" id="15_dji77"]
-[ext_resource type="Texture2D" uid="uid://5cjtdqvvow43" path="res://Models/park_10.png" id="16_t47pp"]
 [ext_resource type="Animation" uid="uid://bndraksuebshn" path="res://Animations/idle.res" id="26_0hhrj"]
 [ext_resource type="Animation" uid="uid://didvrlgafwbri" path="res://Animations/walk.res" id="27_1abay"]
 [ext_resource type="PackedScene" uid="uid://cfivnkd6arqib" path="res://Scenes/Props/sebboh.tscn" id="28_b5l24"]
@@ -106,12 +95,18 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_hraio")
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ayn3n"]
+load_path = "res://.godot/imported/park_0.png-e476d061da10060e49b31d9ec9fa841a.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_py2ge"]
+load_path = "res://.godot/imported/park_1.png-4f96a19bf03c99277de10e2743b1bfda.s3tc.ctex"
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_anj6b"]
 resource_name = "Material.001"
-albedo_texture = ExtResource("6_dji77")
+albedo_texture = SubResource("CompressedTexture2D_ayn3n")
 metallic = 1.0
 normal_enabled = true
-normal_texture = ExtResource("7_keyrt")
+normal_texture = SubResource("CompressedTexture2D_py2ge")
 metadata/_gltf_primary_texture_coord = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_t3hwu"]
@@ -146,18 +141,27 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_t3hwu")
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ifxty"]
+load_path = "res://.godot/imported/park_5.png-71b0390eac3185afb1e19e8b88645107.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wm46x"]
+load_path = "res://.godot/imported/park_6.png-98d4e3880b58da484708a36d99f1659f.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_go30u"]
+load_path = "res://.godot/imported/park_7.png-a0ad549b7b7b6ccd77f350ee68de89eb.s3tc.ctex"
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jm08g"]
 resource_name = "Material.004"
-albedo_texture = ExtResource("8_0hhrj")
+albedo_texture = SubResource("CompressedTexture2D_ifxty")
 metallic = 1.0
-metallic_texture = ExtResource("9_1abay")
+metallic_texture = SubResource("CompressedTexture2D_wm46x")
 metallic_texture_channel = 2
-roughness_texture = ExtResource("9_1abay")
+roughness_texture = SubResource("CompressedTexture2D_wm46x")
 roughness_texture_channel = 1
 normal_enabled = true
-normal_texture = ExtResource("10_b5l24")
+normal_texture = SubResource("CompressedTexture2D_go30u")
 ao_enabled = true
-ao_texture = ExtResource("9_1abay")
+ao_texture = SubResource("CompressedTexture2D_wm46x")
 metadata/_gltf_primary_texture_coord = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_kbh6u"]
@@ -484,18 +488,27 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_qtkcc")
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_dji77"]
+load_path = "res://.godot/imported/park_2.png-892c51db6f994bab6c70f392b8919e39.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_keyrt"]
+load_path = "res://.godot/imported/park_3.png-d672b0028eb5493f670834630e336ba5.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0hhrj"]
+load_path = "res://.godot/imported/park_4.png-d5052acf9f3e9aa4a4af114e3b37fb54.s3tc.ctex"
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_phaqi"]
 resource_name = "Material.003"
-albedo_texture = ExtResource("11_fumqw")
+albedo_texture = SubResource("CompressedTexture2D_dji77")
 metallic = 1.0
-metallic_texture = ExtResource("12_aj0e2")
+metallic_texture = SubResource("CompressedTexture2D_keyrt")
 metallic_texture_channel = 2
-roughness_texture = ExtResource("12_aj0e2")
+roughness_texture = SubResource("CompressedTexture2D_keyrt")
 roughness_texture_channel = 1
 normal_enabled = true
-normal_texture = ExtResource("13_vsemv")
+normal_texture = SubResource("CompressedTexture2D_0hhrj")
 ao_enabled = true
-ao_texture = ExtResource("12_aj0e2")
+ao_texture = SubResource("CompressedTexture2D_keyrt")
 metadata/_gltf_primary_texture_coord = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_xok0s"]
@@ -628,18 +641,27 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_jpb1y")
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1abay"]
+load_path = "res://.godot/imported/park_8.png-7db572b15f769b54ee0c490b69a39f9e.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_b5l24"]
+load_path = "res://.godot/imported/park_9.png-c02467b68a9e4dd06ebce293715e0a2b.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fumqw"]
+load_path = "res://.godot/imported/park_10.png-dfa416b96f504fa57aebbd1134f9cd56.s3tc.ctex"
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lc3gu"]
 resource_name = "tire"
-albedo_texture = ExtResource("14_wbel3")
+albedo_texture = SubResource("CompressedTexture2D_1abay")
 metallic = 1.0
-metallic_texture = ExtResource("15_3ego4")
+metallic_texture = SubResource("CompressedTexture2D_b5l24")
 metallic_texture_channel = 2
-roughness_texture = ExtResource("15_3ego4")
+roughness_texture = SubResource("CompressedTexture2D_b5l24")
 roughness_texture_channel = 1
 normal_enabled = true
-normal_texture = ExtResource("16_t47pp")
+normal_texture = SubResource("CompressedTexture2D_fumqw")
 ao_enabled = true
-ao_texture = ExtResource("15_3ego4")
+ao_texture = SubResource("CompressedTexture2D_b5l24")
 metadata/_gltf_primary_texture_coord = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_pg8w8"]
@@ -1920,18 +1942,22 @@ transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -3, 0, 14)
 
 [node name="deciduoustree" parent="Past/Decorations/trees" unique_id=1798370226 instance=ExtResource("7_tr32r")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 14, 0, 12)
+script = null
 
 [node name="Tree5" parent="Past/Decorations/trees" unique_id=86756564 instance=ExtResource("6_oslnl")]
 transform = Transform3D(1.2999998, 0, 0, 0, 1.3000001, 0, 0, 0, 1.2999998, -13, 0, -13.497)
 
 [node name="deciduoustree7" parent="Past/Decorations/trees" unique_id=498178897 instance=ExtResource("7_tr32r")]
 transform = Transform3D(-0.1501906, 0.06814857, -0.47201547, -0.0012731068, 0.4948098, 0.07184466, 0.47690794, 0.02278263, -0.14845803, -21.252213, -0.23505187, 1.3923969)
+script = null
 
 [node name="deciduoustree3" parent="Past/Decorations/trees" unique_id=300263814 instance=ExtResource("7_tr32r")]
 transform = Transform3D(-0.1423504, 0, -0.53125924, 0, 0.55, 0, 0.53125924, 0, -0.1423504, 18, 0, 17)
+script = null
 
 [node name="deciduoustree2" parent="Past/Decorations/trees" unique_id=2092508429 instance=ExtResource("7_tr32r")]
 transform = Transform3D(-0.35000002, 0, 0.60621774, 0, 0.7, 0, -0.60621774, 0, -0.35000002, 9, 0, 19)
+script = null
 
 [node name="benches" type="Node3D" parent="Past/Decorations" unique_id=1150783453]
 

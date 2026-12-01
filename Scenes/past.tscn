@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cot2moxrkni2b" path="res://Scenes/Structures/park.tscn" id="1_q5mwd"]
 [ext_resource type="Texture2D" uid="uid://bryp6srm42pej" path="res://Sprites/textures/road.png" id="2_202ki"]
 [ext_resource type="PackedScene" uid="uid://djfs10dko76k8" path="res://Scenes/Houses/house_1.tscn" id="2_dkhl5"]
-[ext_resource type="PackedScene" uid="uid://cnnhv4q44oebi" path="res://Scenes/Player/Player.tscn" id="2_ljibq"]
+[ext_resource type="PackedScene" uid="uid://du5ugavlvyc2n" path="res://Scenes/Player/Player.tscn" id="2_ljibq"]
 [ext_resource type="Texture2D" uid="uid://hlgyirmylmra" path="res://Sprites/textures/grasstile.png" id="2_sxiw4"]
 [ext_resource type="PackedScene" uid="uid://bf3020hhchvxj" path="res://Scenes/Shaders/shader.tscn" id="3_dkhl5"]
 [ext_resource type="PackedScene" uid="uid://xflc44cy41c5" path="res://Scenes/Houses/house_2.tscn" id="3_o18ee"]
@@ -314,30 +314,38 @@ transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -3, 0, 14)
 
 [node name="deciduoustree" parent="Decorations/trees" unique_id=1798370226 instance=ExtResource("7_u2nt4")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 14, 0, 12)
+script = null
 
 [node name="deciduoustree8" parent="Decorations/trees" unique_id=2125584528 instance=ExtResource("7_u2nt4")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -21, 0, 16)
+script = null
 
 [node name="deciduoustree4" parent="Decorations/trees" unique_id=196549574 instance=ExtResource("7_u2nt4")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 7, 0, -7)
+script = null
 
 [node name="deciduoustree5" parent="Decorations/trees" unique_id=1080942036 instance=ExtResource("7_u2nt4")]
 transform = Transform3D(-0.12940952, 0, 0.4829629, 0, 0.5, 0, -0.4829629, 0, -0.12940952, 16.9, 0, -19.3)
+script = null
 
 [node name="Tree5" parent="Decorations/trees" unique_id=86756564 instance=ExtResource("6_8sh62")]
 transform = Transform3D(1.2999998, 0, 0, 0, 1.3000001, 0, 0, 0, 1.2999998, -13, 0, -13.497)
 
 [node name="deciduoustree6" parent="Decorations/trees" unique_id=517045485 instance=ExtResource("7_u2nt4")]
 transform = Transform3D(-0.4170597, 0.06814857, 0.26723954, 0.06972611, 0.4948098, -0.017365037, -0.2668323, 0.02278263, -0.42223388, -0.7476015, -0.07893729, -19.89518)
+script = null
 
 [node name="deciduoustree7" parent="Decorations/trees" unique_id=498178897 instance=ExtResource("7_u2nt4")]
 transform = Transform3D(-0.1501906, 0.06814857, -0.47201547, -0.0012731068, 0.4948098, 0.07184466, 0.47690794, 0.02278263, -0.14845803, -21.252213, -0.23505187, 1.3923969)
+script = null
 
 [node name="deciduoustree3" parent="Decorations/trees" unique_id=300263814 instance=ExtResource("7_u2nt4")]
 transform = Transform3D(-0.1423504, 0, -0.53125924, 0, 0.55, 0, 0.53125924, 0, -0.1423504, 18, 0, 17)
+script = null
 
 [node name="deciduoustree2" parent="Decorations/trees" unique_id=2092508429 instance=ExtResource("7_u2nt4")]
 transform = Transform3D(-0.35000002, 0, 0.60621774, 0, 0.7, 0, -0.60621774, 0, -0.35000002, 9, 0, 19)
+script = null
 
 [node name="benches" type="Node3D" parent="Decorations" unique_id=1150783453]
 

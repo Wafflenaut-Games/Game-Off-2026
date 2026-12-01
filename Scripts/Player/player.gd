@@ -8,7 +8,7 @@ extends CharacterBody3D
 
 var time_machine
 
-var mouse_sens = 0.6
+var mouse_sens = 0.4
 
 var walk_speed = 6.0
 
