@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cfc0dkcm8npqd"
+path="res://.godot/imported/NaS Past.wav-c46cbce34cbc124c5b3dd827c35c4814.sample"
+
+[deps]
+
+source_file="res://Audio/Music/NaS Past.wav"
+dest_files=["res://.godot/imported/NaS Past.wav-c46cbce34cbc124c5b3dd827c35c4814.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=2
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

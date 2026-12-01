@@ -51,6 +51,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	
+	music()
+	
 	if Global.first_spawn and !started_cut_music:
 		$Cutscene.playing = true
 		started_cut_music = true
@@ -69,6 +71,8 @@ func _process(delta: float) -> void:
 	if Global.switching and black:
 		if black.modulate.a < 1:
 			black.modulate.a += 0.01
+			$presentmusic.volume_db -= 0.5
+			$pastmusic.volume_db -= 0.5
 		else:
 			Global.prev_cam_angley = neck.rotation.y
 			Global.prev_cam_anglex = head.rotation.x
@@ -177,6 +181,21 @@ func _physics_process(delta: float) -> void:
 		state = 0
 		
 	move_and_slide()
+
+
+func music():
+	if !cutscening and !Global.switching:
+		match Global.time:
+			"present":
+				$pastmusic.playing = false
+				if !$presentmusic.playing:
+					$presentmusic.playing = true
+					$presentmusic.volume_db = 0
+			"past":
+				$presentmusic.playing = false
+				if !$pastmusic.playing:
+					$pastmusic.playing = true
+					$pastmusic.volume_db = 0
 
 
 func _on_interaction_zone_area_entered(area: Area3D) -> void:

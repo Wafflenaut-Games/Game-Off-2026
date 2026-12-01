@@ -4082,6 +4082,7 @@ metadata/_edit_use_anchors_ = true
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=54254142]
 stream = ExtResource("36_vsemv")
 autoplay = true
+bus = &"Music"
 
 [connection signal="area_entered" from="Past/Player/interaction_zone" to="Past/Player" method="_on_interaction_zone_area_entered"]
 [connection signal="pressed" from="UI/Button" to="." method="_on_button_pressed"]
