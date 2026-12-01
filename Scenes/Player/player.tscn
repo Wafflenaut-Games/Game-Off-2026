@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://d35hgrsarqsyd" path="res://Audio/Music/NaS Cutscene.wav" id="9_825xp"]
 [ext_resource type="AudioStream" uid="uid://upxhythttqp5" path="res://Audio/Music/NaS Present.wav" id="10_ji083"]
 [ext_resource type="AudioStream" uid="uid://cfc0dkcm8npqd" path="res://Audio/Music/NaS Past.wav" id="11_0kmp4"]
+[ext_resource type="AudioStream" uid="uid://cfkatgaig5a43" path="res://Audio/Music/NaS END.wav" id="12_i5acl"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7pt4t"]
 radius = 0.4
@@ -3272,6 +3273,10 @@ bus = &"Music"
 
 [node name="pastmusic" type="AudioStreamPlayer" parent="." unique_id=978953739]
 stream = ExtResource("11_0kmp4")
+bus = &"Music"
+
+[node name="end" type="AudioStreamPlayer" parent="." unique_id=1875004455]
+stream = ExtResource("12_i5acl")
 bus = &"Music"
 
 [connection signal="area_entered" from="interaction_zone" to="." method="_on_interaction_zone_area_entered"]

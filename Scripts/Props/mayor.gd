@@ -14,6 +14,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if Global.mayor_cutscene and !started_talk:
+		Global.mayor_cutscene = true
 		started_talk = true
 		$Camera3D.current = true
 		$"Dialogue trigger".trigger()

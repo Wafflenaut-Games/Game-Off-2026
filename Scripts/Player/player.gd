@@ -8,7 +8,7 @@ extends CharacterBody3D
 
 var time_machine
 
-var mouse_sens = 0.4
+var mouse_sens = 0.3
 
 var walk_speed = 6.0
 
@@ -22,6 +22,8 @@ var started_cutscene = false
 var cutscening = true
 var stop_walking = false
 var started_cut_music = false
+
+var end_music = false
 
 
 func _ready() -> void:
@@ -184,6 +186,11 @@ func _physics_process(delta: float) -> void:
 
 
 func music():
+	
+	if Global.mayor_cutscene:
+		$presentmusic.volume_db -= 0.5
+		$pastmusic.volume_db -= 0.5
+	
 	if !cutscening and !Global.switching:
 		match Global.time:
 			"present":
@@ -196,6 +203,11 @@ func music():
 				if !$pastmusic.playing:
 					$pastmusic.playing = true
 					$pastmusic.volume_db = 0
+	if Global.end_game:
+		if !end_music:
+			if !$end.playing:
+				$end.play()
+				end_music = true
 
 
 func _on_interaction_zone_area_entered(area: Area3D) -> void:
