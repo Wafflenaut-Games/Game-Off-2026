@@ -21,6 +21,7 @@ const GRAV = 28
 var started_cutscene = false
 var cutscening = true
 var stop_walking = false
+var started_cut_music = false
 
 
 func _ready() -> void:
@@ -36,7 +37,6 @@ func _ready() -> void:
 		time_machine = get_parent().find_child("Time machine")
 	
 	if !Global.first_spawn:
-		$Cutscene.playing = false
 		global_position.x = time_machine.global_position.x
 		global_position.z = time_machine.global_position.z
 
@@ -50,6 +50,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	
+	if Global.first_spawn and !started_cut_music:
+		$Cutscene.playing = true
+		started_cut_music = true
 	
 	if Input.is_action_just_pressed("click") and !Global.end_game:
 		var screen_center := get_viewport().get_visible_rect().size / 2.0
@@ -85,8 +89,6 @@ func _process(delta: float) -> void:
 		camera.queue_free()
 		$CutsceneCam.queue_free()
 		$UI.queue_free()
-	
-	music()
 
 
 func _physics_process(delta: float) -> void:
@@ -140,6 +142,10 @@ func _physics_process(delta: float) -> void:
 		if $CutsceneCam and camera:
 			$CutsceneCam.current = false
 			camera.current = true
+			if Global.shown_tutorial == false:
+				$UI/tutorial.visible = true
+				Global.shown_tutorial = true
+			
 	
 	#endregion
 	
@@ -153,6 +159,7 @@ func _physics_process(delta: float) -> void:
 		var input_dir := Input.get_vector("left", "right", "forward", "backward")
 		var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 		if direction:
+			$UI/tutorial.visible = false
 			velocity.x = direction.x * walk_speed
 			velocity.z = direction.z * walk_speed
 			state = 1
@@ -185,7 +192,3 @@ func _on_interaction_zone_area_entered(area: Area3D) -> void:
 		Dialogue.play("opening")
 		await get_tree().create_timer(4).timeout
 		Dialogue.play("opening")
-
-
-func music():
-	pass

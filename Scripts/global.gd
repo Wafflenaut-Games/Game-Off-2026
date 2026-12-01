@@ -17,6 +17,7 @@ var dialoguing = false
 var sebboh_talk = false
 
 var first_spawn = true
+var shown_tutorial = false
 
 var prev_cam_anglex
 var prev_cam_angley
